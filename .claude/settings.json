@@ -1,0 +1,16 @@
+{
+  "extraKnownMarketplaces": {
+    "skills": {
+      "source": {
+        "source": "github",
+        "repo": "vannguyen2910/skills"
+      },
+      "autoUpdate": true
+    }
+  },
+  "enabledPlugins": {
+    "teaching@skills": true,
+    "product-workspace@skills": true,
+    "vietnamese-writing@skills": true
+  }
+}

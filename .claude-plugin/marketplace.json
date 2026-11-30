@@ -1,5 +1,5 @@
 {
-  "name": "winnie-skills",
+  "name": "skills",
   "owner": {
     "name": "Winnie"
   },
@@ -7,22 +7,17 @@
     {
       "name": "vietnamese-writing",
       "source": "./plugins/vietnamese-writing",
-      "description": "Vietnamese voice, style guide, grammar, copy polish, transcript cleaning"
+      "description": "Vietnamese voice, style guide, grammar, copy polish, transcript cleaning, Vietnamese font kit"
     },
     {
       "name": "teaching",
       "source": "./plugins/teaching",
-      "description": "Course design, slide decks, notes audit, landing page, lesson review"
+      "description": "Course design, slide decks, notes audit, landing page, lesson building and review"
     },
     {
       "name": "product-workspace",
       "source": "./plugins/product-workspace",
       "description": "AI Product Workspace: hub helper, competitor research, and research methods (stakeholder map, PESTEL, survey, interview, user-voice synthesis)"
-    },
-    {
-      "name": "tools",
-      "source": "./plugins/tools",
-      "description": "Utility skills (viet-font-kit)"
     }
   ]
 }

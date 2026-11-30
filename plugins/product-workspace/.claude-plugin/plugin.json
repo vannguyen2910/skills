@@ -1,5 +1,5 @@
 {
   "name": "product-workspace",
-  "version": "1.1.0",
-  "description": "Winnie skills: AI Product Workspace helper, competitor research and research methods"
+  "version": "1.4.0",
+  "description": "Winnie skills: AI Product Workspace helper, competitor research, research methods, screens from recordings, heuristic evaluation and friction counts"
 }
