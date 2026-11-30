@@ -4,44 +4,51 @@
 Usage:
   python3 build_whiteboard.py findings.json --out-dir work/heuristic-evaluation [--assets-dir work/assets] [--no-embed]
 
-Reads templates/whiteboard.html (next to this script's parent folder), checks the JSON,
-embeds small fallback copies of the screenshots (needs macOS `sips`), writes
+Checks the JSON and draws it with the screen-whiteboard skill (which embeds small fallback copies of the
+screenshots, needs macOS `sips`), writes
 <out-dir>/heuristic-whiteboard.html. The folder is work/heuristic-evaluation/, which also holds index.md (the findings document) and findings.json.
 """
-import argparse, base64, glob, html, json, os, re, shutil, subprocess, sys, tempfile
+import argparse, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-TEMPLATE = os.path.join(HERE, "..", "templates", "whiteboard.html")
+# the drawing belongs to the screen-whiteboard skill next to this one; this script adds the heuristic rules
+sys.path.insert(0, os.path.join(HERE, "..", "..", "screen-whiteboard", "scripts"))
+import board  # noqa: E402
+
 PRI = {"P1": "Visibility of system status", "P2": "Match between system and the real world", "P3": "User control and freedom",
        "P4": "Consistency and standards", "P5": "Error prevention", "P6": "Recognition rather than recall",
        "P7": "Flexibility and efficiency of use", "P8": "Aesthetic and minimalist design",
        "P9": "Help users recognise, diagnose and recover from errors", "P10": "Help and documentation"}
 PRINCIPLES = set(PRI)
-EMBED_WIDTH, EMBED_QUALITY, SIZE_WARN_KB = 200, 38, 600  # the Claude preview refuses files above roughly 0.7 MB
+SEV = {"0": {"n": "Not a problem", "c": "#E4E4DE"}, "1": {"n": "Cosmetic", "c": "#FFE27A"}, "2": {"n": "Minor", "c": "#FFB35C"},
+       "3": {"n": "Major", "c": "#FF7F73"}, "4": {"n": "Catastrophe", "c": "#E5484D"}}
+
+
+def to_board(d):
+    """The findings JSON in the shape the shared board draws."""
+    count = f'Heuristic evaluation · {len(d["findings"])} findings · Nielsen’s 10 heuristics'
+    notes = [{"n": f["n"], "level": f["sev"], "at": f["at"], "t": f["t"], "pins": f["pins"],
+              "rows": [["Where on the screen", f["where"]], ["What the user sees", f["sees"]], ["Principle", "; ".join(PRI[c] for c in f["pr"])]]}
+             for f in d["findings"]]
+    return {"title": d["title"], "pageTitle": d["title"] + " heuristic whiteboard",
+            "subtitle": (d["subtitle"] + " · " if d.get("subtitle") else "") + count,
+            "assetsBase": d.get("assetsBase", "../assets/"), "journeys": d["journeys"],
+            "levels": SEV, "levelWord": "Severity", "tag": "UX-", "notes": notes}
 
 
 def check(d):
     errs = []
-    screens = {}
-    for j in d["journeys"]:
-        for i, (file, label) in enumerate(j["screens"], 1):
-            screens[f'{j["code"]}-{i:02d}'] = (j["dir"], file)
-    seen = set()
     for f in d["findings"]:
         tag = f'finding {f.get("n")}'
-        if f["n"] in seen: errs.append(f"{tag}: duplicate number")
-        seen.add(f["n"])
-        if f["sev"] not in (0, 1, 2, 3, 4): errs.append(f"{tag}: severity must be 0 to 4")
-        if f["at"] not in screens: errs.append(f'{tag}: unknown screen "{f["at"]}" in "at"')
-        for c in f["pr"]:
+        if f.get("sev") not in (0, 1, 2, 3, 4): errs.append(f"{tag}: severity must be 0 to 4")
+        for c in f.get("pr", []):
             if c not in PRINCIPLES: errs.append(f"{tag}: unknown principle {c} (use P1 to P10)")
-        if not f["pins"]: errs.append(f"{tag}: needs at least one pin")
-        for s, x, y in f["pins"]:
-            if s not in screens: errs.append(f'{tag}: unknown pin screen "{s}"')
-            if not (0 <= x <= 1 and 0 <= y <= 1): errs.append(f"{tag}: pin {s} x,y must be between 0 and 1")
         for k in ("t", "where", "sees"):
             if not f.get(k): errs.append(f"{tag}: missing {k}")
-    return screens, errs
+        for k in ("n", "at", "pr", "pins"):
+            if k not in f: errs.append(f"{tag}: missing {k}")
+    if errs: return errs  # fix the heuristic fields first: the board shape is built from them
+    return board.check(to_board(d), what="finding")
 
 
 def check_md(d, md_path):
@@ -64,30 +71,6 @@ def check_md(d, md_path):
     return errs
 
 
-def embed(d, assets_dir):
-    if not shutil.which("sips"):
-        print("warning: `sips` not found, no fallback images embedded (the board then needs the assets folder to load)")
-        return {}
-    out, tmp = {}, tempfile.mkdtemp()
-    for j in d["journeys"]:
-        for file, _ in j["screens"]:
-            key = f'{j["dir"]}/{file}.jpg'
-            src = os.path.join(assets_dir, key)
-            if not os.path.exists(src):
-                print(f"warning: missing image {src}")
-                continue
-            dst = os.path.join(tmp, key.replace("/", "__"))
-            subprocess.run(["sips", "--resampleWidth", str(EMBED_WIDTH), "-s", "formatOptions", str(EMBED_QUALITY), src, "--out", dst],
-                           check=True, capture_output=True)
-            out[key] = "data:image/jpeg;base64," + base64.b64encode(open(dst, "rb").read()).decode()
-    shutil.rmtree(tmp, ignore_errors=True)
-    return out
-
-
-def js(obj):  # safe inside <script>
-    return json.dumps(obj, ensure_ascii=False).replace("</", "<\\/")
-
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("data")
@@ -98,21 +81,17 @@ def main():
     ap.add_argument("--no-check", action="store_true", help="skip the markdown comparison")
     a = ap.parse_args()
     d = json.load(open(a.data, encoding="utf-8"))
-    _, errs = check(d)
+    errs = check(d)
     if errs:
         print("Fix these first:\n- " + "\n- ".join(errs)); sys.exit(1)
     md = a.check_md or os.path.join(a.out_dir, "index.md")
     drift = [] if a.no_check or not os.path.exists(md) else check_md(d, md)
     os.makedirs(a.out_dir, exist_ok=True)
     assets = a.assets_dir or os.path.join(a.out_dir, "..", "assets")
-    imgs = {} if a.no_embed else embed(d, assets)
-    t = open(TEMPLATE, encoding="utf-8").read()
-    t = t.replace("__TITLE__", html.escape(d["title"])).replace("__DATA__", js(d)).replace("__IMGS__", js(imgs))
     out = os.path.join(a.out_dir, "heuristic-whiteboard.html")
-    open(out, "w", encoding="utf-8").write(t)
-    kb = os.path.getsize(out) // 1024
-    print(f"wrote {out} ({kb} KB, {len(d['findings'])} findings, {len(imgs)} embedded images)")
-    if kb > SIZE_WARN_KB: print(f"warning: above {SIZE_WARN_KB} KB, the Claude preview pane may refuse to open it (a normal browser is fine)")
+    kb, n = board.render(to_board(d), out, assets, a.no_embed)
+    print(f"wrote {out} ({kb} KB, {len(d['findings'])} findings, {n} embedded images)")
+    board.size_warning(kb)
     if drift:
         print(f"\nThe markdown ({os.path.normpath(md)}) and the JSON disagree. Update both so they match, then rebuild:\n- " + "\n- ".join(drift))
         sys.exit(2)

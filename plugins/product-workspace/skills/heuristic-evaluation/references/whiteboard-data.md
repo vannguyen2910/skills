@@ -42,6 +42,8 @@ A finding whose pins are on another journey's screen keeps its note in its own `
 
 ## The board
 
+The page itself comes from the `screen-whiteboard` skill (`templates/whiteboard.html` there); this script adds the heuristic rules and names.
+
 One HTML file. Journeys are bands of screens in order. Each finding is a sticky note beside its screen with a numbered pin on the spot and a line from pin to note; note colour is severity. Scroll or drag to move, Ctrl/⌘ + scroll or pinch to zoom, click a note or pin to follow it, the Journey dropdown filters, `0` fits all.
 
 Tell the owner when these matter:

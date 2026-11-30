@@ -746,7 +746,7 @@
    ],
    "t": "Map does not frame driver and address",
    "where": "Map edges; “GF-091” tag; address bubble",
-   "sees": "The driver icon is cut by the left edge and the address bubble (“Lô C, cầu thang đ…”) by the right edge. “GF-091” has no label. Many shop names clutter the map.",
+   "sees": "The driver icon is cut by the left edge and the delivery address bubble by the right edge. “GF-091” has no label. Many shop names clutter the map.",
    "pins": [
     [
      "J3-05",

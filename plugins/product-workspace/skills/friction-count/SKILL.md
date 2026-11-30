@@ -42,4 +42,4 @@ Draft method: used on one project so far.
 
 Rebuilding the heuristic whiteboard removes the friction layer. The data is safe: run step 3 again.
 
-Set `"verified": true` only for screens the owner says they checked.
+Set `"verified": true` only for screens the owner says they checked. Change `"source"` to `"checked"` only when the owner says they checked against a recording.

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>__TITLE__ heuristic whiteboard</title>
+<title>__TITLE__</title>
 <style>
   :root { color-scheme: light; --ink:#1d1d1f; --muted:#5b5b60; --board:#f4f4f1; --dot:#d9d9d4; }
   * { box-sizing: border-box; }
@@ -78,13 +78,6 @@
 
 <script>
 "use strict";
-const PRI = {
-  P1:"Visibility of system status", P2:"Match between system and the real world", P3:"User control and freedom",
-  P4:"Consistency and standards", P5:"Error prevention", P6:"Recognition rather than recall",
-  P7:"Flexibility and efficiency of use", P8:"Aesthetic and minimalist design",
-  P9:"Help users recognise, diagnose and recover from errors", P10:"Help and documentation"
-};
-const SEV = { 0:{n:"Not a problem", c:"#E4E4DE"}, 1:{n:"Cosmetic", c:"#FFE27A"}, 2:{n:"Minor", c:"#FFB35C"}, 3:{n:"Major", c:"#FF7F73"}, 4:{n:"Catastrophe", c:"#E5484D"} };
 const DATA = __DATA__;
 const BASE = DATA.assetsBase || "../assets/";
 const JOURNEYS = DATA.journeys;
@@ -92,14 +85,16 @@ const IMGS = __IMGS__; // small embedded copies, used when BASE cannot be read (
 const JIDX = Object.fromEntries(JOURNEYS.map((j, i) => [j.code, i]));
 const jOf = id => JIDX[id.split("-")[0]];
 
-// at = screen that carries the sticky note. pins = [screen, x, y] as fractions of the screenshot.
-const F = DATA.findings;
+// at = screen that carries the sticky note. pins = [screen, x, y] as fractions of the screenshot. level = key of LEVELS (colour and name).
+const F = DATA.notes, LEVELS = DATA.levels;
+const levelName = k => (DATA.levelWord ? DATA.levelWord + " " + k + " " : "") + LEVELS[k].n;
 
 const NS = "http://www.w3.org/2000/svg";
 const $ = id => document.getElementById(id);
 const viewport = $("viewport"), board = $("board"), lines = $("lines");
-const SW = 260, SH = SW * 2556 / 1180, NOTE_W = 290, GAP = 28, PAD = 56;
+const DESK_W = 520, SW = 260, SH = SW * 2556 / 1180, NOTE_W = 290, GAP = 28, PAD = 56;
 const pad2 = n => String(n).padStart(2, "0");
+const tagOf = f => (DATA.tag || "N-") + pad2(f.n);
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
 
 // ---------- layout ----------
@@ -108,7 +103,7 @@ const noteBox = {};           // n -> {x, y, w, h, el}
 const bands = [];
 let y = 200;
 const title = el("h1", "title", DATA.title); board.appendChild(title);
-board.appendChild(el("div", "sub", (DATA.subtitle ? DATA.subtitle + " · " : "") + "Heuristic evaluation · " + F.length + " findings · Nielsen’s 10 heuristics"));
+if (DATA.subtitle) board.appendChild(el("div", "sub", DATA.subtitle));
 
 JOURNEYS.forEach((j, ji) => {
   const band = el("div", "band", j.title); band.style.top = y + "px"; band.dataset.j = ji; board.appendChild(band);
@@ -116,37 +111,40 @@ JOURNEYS.forEach((j, ji) => {
   let x = PAD + 4, bottom = top + SH;
   j.screens.forEach(([file, label], si) => {
     const id = j.code + "-" + pad2(si + 1);
-    const wrap = el("div", "screen"); wrap.style.left = x + "px"; wrap.style.top = top + "px"; wrap.dataset.j = ji;
+    const key = j.dir + "/" + file + ".jpg", im = (DATA.sizes || {})[key];
+    const desk = j.device === "desktop" && im, sw = desk ? DESK_W : SW, sh = desk ? sw * im[1] / im[0] : SH;
+    const wrap = el("div", "screen"); wrap.style.left = x + "px"; wrap.style.top = top + "px"; wrap.style.width = sw + "px"; wrap.dataset.j = ji;
     wrap.appendChild(el("div", "cap", j.code + " · " + pad2(si + 1) + " " + label));
     const frame = el("div", "frame"); const img = new Image();
-    const key = j.dir + "/" + file + ".jpg";
+    if (desk) { frame.style.aspectRatio = im[0] + "/" + im[1]; frame.style.borderRadius = "6px"; }
     // full-quality file from work/assets; if that path cannot load (static preview), use the small embedded copy
     img.onerror = () => { img.onerror = null; img.src = IMGS[key]; };
     img.src = BASE + key; img.alt = j.code + " · " + pad2(si + 1) + " " + label; img.draggable = false;
     frame.appendChild(img); wrap.appendChild(frame); board.appendChild(wrap);
-    screens[id] = { x, y: top };
+    screens[id] = { x, y: top, w: sw, h: sh };
+    bottom = Math.max(bottom, top + sh);
     // pins
     F.forEach(f => f.pins.forEach(p => { if (p[0] !== id) return;
-      const pin = el("div", "pin", String(f.n)); pin.dataset.n = f.n; pin.dataset.nj = jOf(f.at); pin.style.setProperty("--c", SEV[f.sev].c);
-      pin.style.left = (p[1] * 100) + "%"; pin.style.top = (p[2] * 100) + "%"; pin.title = "UX-" + pad2(f.n) + " " + f.t; frame.appendChild(pin); }));
+      const pin = el("div", "pin", String(f.n)); pin.dataset.n = f.n; pin.dataset.nj = jOf(f.at); pin.style.setProperty("--c", LEVELS[f.level].c);
+      pin.style.left = (p[1] * 100) + "%"; pin.style.top = (p[2] * 100) + "%"; pin.title = tagOf(f) + " " + f.t; frame.appendChild(pin); }));
     // notes
     const mine = F.filter(f => f.at === id).sort((a, b) => a.pins.find(p => p[0] === id)[2] - b.pins.find(p => p[0] === id)[2]);
     let cursor = top;
     mine.forEach(f => {
-      const n = el("div", "note"); n.dataset.n = f.n; n.dataset.j = ji; n.style.setProperty("--c", SEV[f.sev].c);
-      const hd = el("div", "hd"); hd.appendChild(el("b", null, "UX-" + pad2(f.n))); hd.appendChild(el("span", null, "Severity " + f.sev + " · " + SEV[f.sev].n)); n.appendChild(hd);
+      const n = el("div", "note"); n.dataset.n = f.n; n.dataset.j = ji; n.style.setProperty("--c", LEVELS[f.level].c);
+      const hd = el("div", "hd"); hd.appendChild(el("b", null, tagOf(f))); hd.appendChild(el("span", null, (DATA.levelWord ? DATA.levelWord + " " + f.level + " · " : "") + LEVELS[f.level].n)); n.appendChild(hd);
       n.appendChild(el("h3", null, f.t));
       const dl = el("dl");
-      [["Where on the screen", f.where], ["What the user sees", f.sees], ["Principle", f.pr.map(c => PRI[c]).join("; ")]].forEach(([k, v]) => { dl.appendChild(el("dt", null, k)); dl.appendChild(el("dd", null, v)); });
+      (f.rows || []).forEach(([k, v]) => { dl.appendChild(el("dt", null, k)); dl.appendChild(el("dd", null, v)); });
       n.appendChild(dl);
       const py = f.pins.find(p => p[0] === id)[2];
-      const ny = Math.max(cursor, top + py * SH - 40);
-      n.style.left = (x + SW + GAP) + "px"; n.style.top = ny + "px"; board.appendChild(n);
-      const h = n.offsetHeight; noteBox[f.n] = { x: x + SW + GAP, y: ny, w: NOTE_W, h };
+      const ny = Math.max(cursor, top + py * sh - 40);
+      n.style.left = (x + sw + GAP) + "px"; n.style.top = ny + "px"; board.appendChild(n);
+      const h = n.offsetHeight; noteBox[f.n] = { x: x + sw + GAP, y: ny, w: NOTE_W, h };
       cursor = ny + h + 16;
     });
     bottom = Math.max(bottom, cursor);
-    x += SW + (mine.length ? GAP + NOTE_W : 0) + PAD;
+    x += sw + (mine.length ? GAP + NOTE_W : 0) + PAD;
   });
   band.style.width = (x - 60 + 4) + "px";
   bands.push({ x: 60, y, w: x - 60 + 4, h: bottom - y + 24 });
@@ -162,7 +160,7 @@ lines.setAttribute("width", boardW); lines.setAttribute("height", boardH);
 F.forEach(f => {
   const nb = noteBox[f.n];
   f.pins.forEach(p => {
-    const s = screens[p[0]], px = s.x + p[1] * SW, py = s.y + p[2] * SH;
+    const s = screens[p[0]], px = s.x + p[1] * s.w, py = s.y + p[2] * s.h;
     const left = px < nb.x;
     const ex = left ? nb.x : nb.x + nb.w, ey = nb.y + Math.min(nb.h / 2, 60);
     const dx = Math.max(40, Math.abs(ex - px) * 0.45) * (left ? 1 : -1) * -1;
@@ -248,7 +246,7 @@ viewport.addEventListener("pointerup", up); viewport.addEventListener("pointerca
 
 // ---------- legend ----------
 const lg = $("legend");
-Object.entries(SEV).filter(([k]) => F.some(f => f.sev === +k)).forEach(([k, v]) => { const i = el("span", "sw"); const sq = el("i"); sq.style.background = v.c; i.appendChild(sq); i.appendChild(document.createTextNode("Severity " + k + " " + v.n)); lg.appendChild(i); });
+Object.entries(LEVELS).filter(([k]) => F.some(f => String(f.level) === k)).forEach(([k, v]) => { const i = el("span", "sw"); const sq = el("i"); sq.style.background = v.c; i.appendChild(sq); i.appendChild(document.createTextNode(levelName(k))); lg.appendChild(i); });
 let touched = false;
 ["wheel", "pointerdown", "keydown"].forEach(t => addEventListener(t, () => { touched = true; }, { once: true, passive: true }));
 addEventListener("resize", () => { if (!touched) fitAll(); });

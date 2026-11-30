@@ -1,6 +1,6 @@
 ---
 name: "teaching-slide-deck"
-description: "Làm hoặc sửa slide, deck, speaker notes, mockup thiết bị, coaching plan cho buổi dạy của Winnie (Day 1-8, lesson trong library) theo Design System."
+description: "Làm hoặc sửa slide, deck, speaker notes, mockup thiết bị, coaching plan cho buổi dạy theo Design System."
 ---
 
 # slide-deck

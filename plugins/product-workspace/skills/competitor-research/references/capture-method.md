@@ -1,6 +1,6 @@
 # Capture method
 
-Headless Chrome from Bash. Save to the session scratchpad first, view the image, then copy the keeper into `work/competitor-screens/`.
+Headless Chrome from Bash. Save to the session scratchpad first, view the image, then copy the keeper into `work/competitors/`.
 
 ```bash
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
