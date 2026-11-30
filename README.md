@@ -14,7 +14,7 @@ claude plugin marketplace add vannguyen2910/skills
 claude plugin install teaching@skills --scope user
 ```
 
-Replace `teaching` with `vietnamese-writing`, `product-workspace` or `tools` for the other plugins.
+Replace `teaching` with `vietnamese-writing` or `product-workspace` for the other plugins.
 
 ### Auto-update
 
@@ -24,10 +24,9 @@ If you open this repo in Claude Code and trust the folder, `.claude/settings.jso
 
 | Plugin | Skills |
 |---|---|
-| vietnamese-writing | vi-voice, style-guide-vi, grammar-checker-vi, translationese-cleaner-vi, humanizer-vi, vietnamese-copy-polish, vietnamese-transcript-cleaner, vietnamese-voice-dictionary |
+| vietnamese-writing | vi-voice, style-guide-vi, grammar-checker-vi, translationese-cleaner-vi, humanizer-vi, vietnamese-copy-polish, vietnamese-transcript-cleaner, vietnamese-voice-dictionary, viet-font-kit |
 | teaching | teaching-slide-deck, notes-audit, landing-page, review, mentoring-training, training-course-designer, course-restructure, topic-research, slide-visuals, build-lesson, learning-loop, review-submission (+ agent lesson-judge) |
 | product-workspace | product-workspace, competitor-research, stakeholder-map, pestel-analysis, survey, interview, user-voice-synthesis, friction-count |
-| tools | viet-font-kit |
 
 Rules: reusable skill -> here. Skill tied to one repo -> that repo's `.claude/skills/`.
 Edit here, then `claude plugin marketplace update skills` (local path: edits are live after restart).
