@@ -1,6 +1,6 @@
 ---
 name: vietnamese-copy-polish
-description: "Chuốt copy marketing tiếng Việt cho Facebook, TikTok, YouTube, Zalo, email, web. Dùng khi nói 'chuốt caption', 'sửa bài đăng', 'viết content'; không dùng cho tài liệu giảng dạy."
+description: "Chuốt copy marketing tiếng Việt cho Facebook, TikTok, YouTube, Zalo, email, web. Dùng khi nói 'chuốt caption', 'sửa bài đăng', 'viết content'; tài liệu giảng dạy dùng vi-edit."
 license: MIT
 metadata:
   author: ducpt
