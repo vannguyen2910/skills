@@ -1,5 +1,5 @@
 #!/bin/sh
-# One-way sync: winnie-skills (source of truth) -> workspace-template toolkit (shipped copy).
+# One-way sync: skills (source of truth) -> workspace-template toolkit (shipped copy).
 # Only the skills listed in SKILLS are shipped to the course. Usage: [--check] (reports drift only)
 set -e
 SRC="$(cd "$(dirname "$0")/.." && pwd)/plugins/product-workspace/skills"
