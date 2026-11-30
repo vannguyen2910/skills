@@ -1,4 +1,4 @@
-# winnie-skills
+# skills
 
 Single source of truth for my skills. Installed at user scope, so every repo can use them.
 
@@ -10,8 +10,8 @@ Single source of truth for my skills. Installed at user scope, so every repo can
 | tools | viet-font-kit |
 
 Rules: reusable skill -> here. Skill tied to one repo -> that repo's `.claude/skills/`.
-Edit here, then `claude plugin marketplace update winnie-skills` (local path: edits are live after restart).
-Add machine: `claude plugin marketplace add <path-or-github-repo>` then `claude plugin install <name>@winnie-skills --scope user`.
+Edit here, then `claude plugin marketplace update skills` (local path: edits are live after restart).
+Add machine: `claude plugin marketplace add <path-or-github-repo>` then `claude plugin install <name>@skills --scope user`.
 
 Five skills of product-workspace (stakeholder-map, pestel-analysis, survey, interview, user-voice-synthesis) are also shipped inside the course workspace-template. After editing them, run `scripts/sync-to-toolkit.sh` (`--check` to see drift).
 
