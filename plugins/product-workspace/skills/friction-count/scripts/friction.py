@@ -17,6 +17,12 @@ ARROW = {"up": "↑", "down": "↓", "left": "←", "right": "→"}
 SOURCES = {
     "recording": "Drafted by AI from a screen recording. Touches are not shown in the recording, so taps and swipes are inferred from screen changes.",
     "screenshots": "**Estimates, not measurements.** Drafted by AI from screenshots, not from a recording. Only actions that the screens give evidence of are counted, so the real numbers are probably higher, especially swipes.",
+    "checked": "Drafted by AI from screenshots and then checked against a screen recording. Where the recording does not show touches, taps and swipes are inferred from screen changes.",
+}
+HINTS = {
+    "recording": "Friction counts are inferred from screen changes in a recording.",
+    "screenshots": "Friction counts are estimates from screenshots, not a recording: treat them as minimums.",
+    "checked": "Friction counts were drafted from screenshots and checked against a screen recording.",
 }
 
 
@@ -27,7 +33,7 @@ def screen_names(findings):
 def check(data, names):
     errs = []
     if data.get("source") not in SOURCES:
-        errs.append('"source" must be "recording" or "screenshots"')
+        errs.append('"source" must be "recording", "screenshots" or "checked"')
     for sid, e in data.get("screens", {}).items():
         if sid not in names:
             errs.append(f"{sid}: unknown screen")
@@ -107,7 +113,7 @@ def view(data, findings):
         todo = sum(e.get("verified") is not True for e in have)
         if todo: text += f"   |   Screens to verify: {todo}"
         bands[j["code"]] = text
-    return dict(source=data["source"], screens=screens, bands=bands)
+    return dict(hint=HINTS[data["source"]], screens=screens, bands=bands)
 
 
 def room(v):

@@ -36,7 +36,7 @@ All in `work/heuristic-evaluation/` (no loose `heuristic-*` files in `work/`):
    ```
    python3 <this skill>/scripts/build_whiteboard.py work/heuristic-evaluation/findings.json --out-dir work/heuristic-evaluation
    ```
-   Done only when it prints "markdown and JSON agree". Then open the board, try the Journey filter and check a few pins by eye.
+   It draws through the sibling `screen-whiteboard` skill, so change the board's look there. Done only when it prints "markdown and JSON agree". Then open the board, try the Journey filter and check a few pins by eye.
 6. **Rebuild the report** with `../toolkit/tools/build-report.py` (not possible without the toolkit), then tell the owner: where the files are, severity counts, which findings rest on one screen only, that pin positions are estimates to correct, whether the report was rebuilt, and (once) that one evaluator is a limit, so a second pass helps.
 
 If `work/heuristic-evaluation/friction.json` exists, the rebuild removes the friction layer: run the `friction-count` script again afterwards.

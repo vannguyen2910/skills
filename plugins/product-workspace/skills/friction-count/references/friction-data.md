@@ -21,7 +21,7 @@ Lives in `work/heuristic-evaluation/`, next to `findings.json`, which supplies j
 
 | Field | Meaning |
 |---|---|
-| `source` | `recording` or `screenshots`; sets the warning on the board and above the tables |
+| `source` | `recording`, `screenshots`, or `checked` (drafted from screenshots, then every counted screen checked by the owner against a recording); sets the wording on the board and above the tables |
 | `screens.<id>` | Screen id as on the whiteboard (`J1-01`). No entry shows "Not counted" |
 | `marks` | One per action, in the order done. `[]` means counted, no actions |
 | `a` | `tap`, `swipe` or `input` |

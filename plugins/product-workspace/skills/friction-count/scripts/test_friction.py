@@ -34,4 +34,7 @@ out = f.put_section(md, new)
 assert "old" not in out and "## After\n\nkeep" in out and f.put_section(out, new) == out
 assert f.put_section("# T\n", new).count("## Friction counts") == 1
 assert "| **Total** | **1** | **2** | **1 (6 chars)** | **1** | |" in new and "| **Total explored** | **1** | **0** | **0** | |" in new
+checked = dict(data, source="checked")
+assert f.check(checked, names) == [] and "checked against" in f.view(checked, findings)["hint"]
+assert "Estimates, not measurements" not in f.section(checked, findings, "b.html")
 print("ok")

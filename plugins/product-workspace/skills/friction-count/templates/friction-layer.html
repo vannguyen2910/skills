@@ -41,9 +41,7 @@
     const item = el("span", "sw"); item.appendChild(el("span", "key mk " + c, k)); item.appendChild(document.createTextNode(t)); keys.appendChild(item); });
   keys.appendChild(el("span", "sw", "+ EXTRA = could be done without"));
   panel.appendChild(keys);
-  panel.appendChild(el("div", "hint fric-only", (D.source === "recording"
-    ? "Friction counts are inferred from screen changes in a recording."
-    : "Friction counts are estimates from screenshots, not a recording: treat them as minimums.") + " Extra steps are already included in taps, swipes and inputs."));
+  panel.appendChild(el("div", "hint fric-only", D.hint + " Extra steps are already included in taps, swipes and inputs."));
 
   function marker(m) {
     const d = el("div", "mk " + m.a);
