@@ -14,7 +14,7 @@ Turn what real users say (reviews, forums, short interviews) into themes and opp
 | Working file | `work/user-voice-synthesis.md` (each step fills one section) |
 | Sources | `work/sources/anonymised/` (quotes with IDs: R01..., I01-01...) |
 | Original data | `work/sources/_raw-private/` (the AI does not read it) |
-| Final output | `work/user-voice-synthesis.md` (the Evidence page in Stages is built from this file) and the `insights/opportunities/O*.md` files |
+| Final output | `work/user-voice-synthesis.md` (the Evidence page in Stages is built from this file) and one insight file `insights/I<n>.md` per theme |
 | Examples | `examples/`: the Travel Buddy sample, to see the shape. Do not copy its content |
 
 ## What counts as user voice
@@ -137,9 +137,9 @@ Better, do it once: code 20 quotes yourself first, then compare with how the AI 
 
 **Who:** YOU
 **Input:** `## Themes`, `## Scope`
-**Output:** `## Opportunities + limits`, the `insights/opportunities/O*.md` files, and the Evidence page in Stages (built from the working file)
+**Output:** `## Opportunities + limits`, the insight files `insights/I<n>.md`, and the Evidence page in Stages (built from the working file)
 
-Weigh each theme by **severity** (how bad when it happens), **context** (who, when) and **breadth** (how many different people), not only by how many quotes mention it. Write 3 to 5 opportunities as user needs, not features, each with its quote IDs. Each opportunity is its own file in `insights/opportunities/`. State the limits of the sample.
+Weigh each theme by **severity** (how bad when it happens), **context** (who, when) and **breadth** (how many different people), not only by how many quotes mention it. Write 3 to 5 opportunities as user needs, not features, each with its quote IDs. Each one is its own insight file in `insights/`. State the limits of the sample.
 
 **Gate C:** Is each opportunity based on severity and context, not a quantity metric? Can you defend it by pointing at the quotes? Have you said what this sample cannot tell us?
 **Failure sign:** The theme with the most quotes automatically becomes the top opportunity; missing quote IDs.
