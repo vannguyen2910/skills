@@ -117,7 +117,7 @@ Better, once: summarise the first interview yourself before you read the AI's ve
 **Input:** `## Summaries (verified)`, `## Goal`
 **Output:** `## Next`
 
-Write: which research questions now have an answer and which do not; whether the last two interviews still brought something new (if yes, you need more); who is still missing from the sample. Then choose the next step: code the quotes across interviews with `../user-voice-synthesis/SKILL.md` (step 5), or turn what you learned into items with the `add-insights` skill (one evidence per interview).
+Write: which research questions now have an answer and which do not; whether the last two interviews still brought something new (if yes, you need more); who is still missing from the sample. Then choose the next step: code the quotes across interviews with `../user-voice-synthesis/SKILL.md` (step 5), or write the six-part report with `../research-report/SKILL.md` (it also puts the insights into the hub), or turn what you learned into insights with the `add-insights` skill.
 
 **Gate C:** Can you answer each research question by pointing at quotes from at least two people? Is the missing group named?
 **Failure sign:** Moving on after one or two interviews; the summaries go straight into opportunities without synthesis.

@@ -6,7 +6,7 @@ status: "draft"
 summary: ""
 takeaways:
   - ""
-supports: []
+supports: []   # the codes of the insights in part 3
 # media: []
 ---
 # Interview synthesis
@@ -33,9 +33,11 @@ What the research is for and which decision it feeds. The research questions.
 
 ## 3. Insight list
 
-| # | Insight: people do X, because Y, so the design must Z | Strength | Based on |
-|---|---|---|---|
-| 1 | | Strong, medium or weak | How many people, which sources |
+Each insight lives in the hub: the link in the ID column opens it. The full statement (people do X, because Y, so the design must Z) is only in the insight file.
+
+| ID | Insight | Strength | Based on | What this research added |
+|---|---|---|---|---|
+| [I1](../insights/I1.md) | Short name | Strong, medium or weak | How many people, which sources | New, or merged into what |
 
 ## 4. Detailed findings
 
@@ -55,7 +57,7 @@ Two sentences describing it. Research question it answers.
 
 **Opportunities,** as user needs, not features:
 
-| Opportunity | Insights behind it | Priority and why |
+| Opportunity | Insights behind it (codes as links) | Priority and why |
 |---|---|---|
 | | | |
 

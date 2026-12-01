@@ -139,7 +139,7 @@ Better, do it once: code 20 quotes yourself first, then compare with how the AI 
 **Input:** `## Themes`, `## Scope`
 **Output:** `## Opportunities + limits`, the insight files `insights/I<n>.md`, and the Evidence page in Stages (built from the working file)
 
-Weigh each theme by **severity** (how bad when it happens), **context** (who, when) and **breadth** (how many different people), not only by how many quotes mention it. Write 3 to 5 opportunities as user needs, not features, each with its quote IDs. Each one is its own insight file in `insights/`. State the limits of the sample.
+Weigh each theme by **severity** (how bad when it happens), **context** (who, when) and **breadth** (how many different people), not only by how many quotes mention it. Write 3 to 5 opportunities as user needs, not features, each with its quote IDs. Each one is its own insight file in `insights/`. State the limits of the sample. To present the result as a report that someone can read in a minute, write it with `../research-report/SKILL.md`: it gives the six-part format and puts every insight into the hub, merged into an existing one or new.
 
 **Gate C:** Is each opportunity based on severity and context, not a quantity metric? Can you defend it by pointing at the quotes? Have you said what this sample cannot tell us?
 **Failure sign:** The theme with the most quotes automatically becomes the top opportunity; missing quote IDs.
