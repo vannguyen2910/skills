@@ -40,11 +40,18 @@ Nội dung nhỏ (một vài câu) vẫn chạy đủ chuỗi, nhưng có thể 
 - Speaker notes: lời nói đủ chủ vị, ví dụ trước khái niệm, mỗi bullet một ý, câu hỏi cho lớp phải là câu hỏi.
 - Chữ trên slide: mỗi dòng một thông điệp, đọc được trong một cái nhìn, không ghi thời lượng.
 
+Tên khái niệm, tên phần và nhãn ngắn có thể để tiếng Anh cho sang hơn: theo mục "Chữ nên để tiếng Anh" trong `vi-voice-rules.md`. Phân vân thì đưa Winnie hai phương án.
+
+Đọc lại phần ý trước khi lint, vì script không bắt được:
+- **Tiêu đề có nói rõ đối tượng không?** “Để chung một chỗ” thiếu “để cái gì”; viết “Đồ nghề để chung một chỗ”.
+- **Liệt kê đã đủ chưa?** Một gói plugin không chỉ có skill, còn có agent, connector và hook.
+- **Động từ có đúng việc thật không?** Việc cấu hình một lần là “set up”, không gọi là “cài”.
+
 ### 5. Lint (bắt buộc)
 ```bash
 python3 "<thư mục skill này>/scripts/lint_vi.py" <file hoặc thư mục> [--notes-only] [--slide-only]
 ```
-Script nhận `.md`, slide `.html` (tách chữ trên slide và `<aside>` notes) hoặc thư mục. Nó bắt: cụm dịch cần tránh, chữ đệm, dấu gạch dài, tên công cụ AI, thời lượng trên slide, "Câu hỏi cho lớp" thiếu dấu hỏi, khuôn câu bị hạn chế, chuỗi câu cụt, trộn "chúng ta" với "mình". ERROR phải sửa hết; WARN đọc lại và quyết, nếu giữ thì nói lý do trong báo cáo.
+Script nhận `.md`, slide `.html` (tách chữ trên slide và `<aside>` notes) hoặc thư mục. Nó bắt: cụm dịch cần tránh, chữ đệm, dấu gạch dài, tên công cụ AI, thời lượng trên slide, "Câu hỏi cho lớp" thiếu dấu hỏi, khuôn câu bị hạn chế, chuỗi câu cụt, trộn "chúng ta" với "mình", từ Winnie đã chê, lỗi gõ đã gặp, từ bị lặp. ERROR phải sửa hết; WARN đọc lại và quyết, nếu giữ thì nói lý do trong báo cáo.
 
 ### 6. Đồng bộ
 Sửa deck thì sửa outline và lesson cho khớp (và ngược lại). Chạy lint cả các file ghép đôi.
@@ -59,4 +66,4 @@ Sửa deck thì sửa outline và lesson cho khớp (và ngược lại). Chạy
 `scripts/sync_rules.sh` đồng bộ bản sao trong plugin với file gốc trên Drive:
 - `sync_rules.sh` (mặc định) chép Drive vào plugin.
 - `sync_rules.sh --to-drive` chép plugin ra Drive.
-- Thêm cụm mới cần tránh vào danh sách `TRANSLATED` và `FILLER` trong `lint_vi.py` mỗi khi `vi-voice-rules.md` thêm cụm.
+- Thêm cụm mới cần tránh vào danh sách `TRANSLATED`, `FILLER` hoặc `DISLIKED` trong `lint_vi.py` mỗi khi `vi-voice-rules.md` thêm cụm.

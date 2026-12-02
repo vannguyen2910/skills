@@ -34,7 +34,7 @@ Viết như một đồng nghiệp có kinh nghiệm chia sẻ cách làm với 
 - Dùng "chứ không phải", "còn", "để", "rồi", "và" để nối vế thay cho dấu phẩy hoặc dấu chấm phẩy.
 - Cần nối ý thì dùng "vì vậy", "do đó".
 - Ví von đời thường khi giải thích khái niệm khó. Ví dụ đã dùng: MCP giống một cái USB, cắm giữa file design và AI tool.
-- Ngôi xưng: "mình" cho cả nhóm và trong speaker notes; "bạn" khi nói trực tiếp với học viên. Không trộn hai ngôi trong cùng một câu.
+- Ngôi xưng: theo `CLAUDE.md` của dự án (khoá AI Design Workflow dùng "chúng ta"); nơi không quy định thì "mình" cho cả nhóm và trong speaker notes; "bạn" khi nói trực tiếp với học viên. Không trộn hai ngôi trong cùng một câu.
 - Em dash, nhịp staccato và các quy tắc dấu câu khác: theo `writing-style-guide.md`.
 
 ## Giọng mentor, bớt khẩu hiệu (cập nhật 2026-11-17)
@@ -90,7 +90,25 @@ Từ 2026-11-06, `*-lesson.md` là **một bản duy nhất** gửi cho học vi
 - Tách rõ phát hiện (từ nguồn) và suy luận (của chương trình); ghi tên nguồn ngay trong câu, không đánh số [n].
 - Giữ mục "Giới hạn của bằng chứng" ngắn ở chỗ có số liệu từ nguồn.
 - Hình ảnh và sơ đồ dùng link tương đối tới `assets/`, đã ẩn tên mentee và công ty.
-- Sửa lesson thì sửa slide outline cho khớp. Slide outline vẫn dùng giọng "mình" trong speaker notes.
+- Sửa lesson thì sửa slide outline cho khớp. Ngôi xưng trong speaker notes theo mục Giọng văn.
+
+## Chữ nên để tiếng Anh (cập nhật 2026-12-02)
+
+Winnie thấy nhiều chữ để tiếng Anh nghe premium và sang hơn bản dịch. Mục này **thắng** quy tắc "Title và Kicker bằng tiếng Việt" ở phần Quy ước ngôn ngữ.
+
+- **Nên để tiếng Anh:** tên khái niệm, tên phần, tên card, nhãn ngắn trên slide, và thuật ngữ mà bản dịch nghe nặng hoặc tối nghĩa.
+- **Vẫn viết tiếng Việt:** câu giải thích, mô tả và lời nói trong speaker notes. Không chèn tiếng Anh vào giữa câu chỉ để cho sang.
+- Các cụm ở bảng "Cụm dịch từ tiếng Anh cần tránh" vẫn giữ nguyên cách thay (ví dụ draft thành "soạn nháp", verify thành "kiểm tra").
+- Chữ chưa có trong bảng dưới mà phân vân thì đưa cả hai phương án cho Winnie chọn. Chọn xong thì thêm vào bảng.
+
+| Tiếng Anh nên giữ | Thay cho |
+|---|---|
+| One shared brain | Knowledge Hub, kho kiến thức chung |
+| Set up | cài, cài đặt (khi là việc cấu hình một lần) |
+| load | nạp |
+| bias | thiên lệch |
+| Q&A | Hỏi bất cứ điều gì |
+| Project brief, Topic primer, Project folder template, Sample project | tên card tài liệu viết bằng tiếng Việt |
 
 ## Bỏ khỏi văn bản chính thức
 
@@ -135,12 +153,15 @@ Từ 2026-11-06, `*-lesson.md` là **một bản duy nhất** gửi cho học vi
 | vật để test | thứ để test |
 | tuỳ chỉnh ở rìa | tuỳ chỉnh phần khác biệt |
 | sửa quá thấp, đẩy quá cao | giữ "fix too low", "push too high" |
+| thiên lệch | bias |
+| nạp | load |
+| nối | động từ cụ thể ("kết nối" vẫn dùng được) |
 
 ## Quy ước ngôn ngữ
 
 | # | Quy tắc | Ví dụ |
 |---|---|---|
-| 1 | **Title và Kicker của slide bằng tiếng Việt, giữ thuật ngữ nghề bằng tiếng Anh** (danh sách ở dòng 4). Tên lesson, tiêu đề mục trong file lesson và nhãn field (Kicker, Title, On-slide) vẫn bằng tiếng Anh. On-slide và speaker notes bằng tiếng Việt | Title: "Quy trình design, cùng AI" (không phải "Your Design Process, with AI") |
+| 1 | **Title và Kicker của slide bằng tiếng Việt, giữ thuật ngữ nghề bằng tiếng Anh** (ngoại lệ: mục "Chữ nên để tiếng Anh") (danh sách ở dòng 4). Tên lesson, tiêu đề mục trong file lesson và nhãn field (Kicker, Title, On-slide) vẫn bằng tiếng Anh. On-slide và speaker notes bằng tiếng Việt | Title: "Quy trình design, cùng AI" (không phải "Your Design Process, with AI") |
 | 2 | **Nhãn trên slide method bằng tiếng Anh:** What, Why, When, Where AI helps. Nội dung sau nhãn bằng tiếng Việt | "What: Đọc những gì product đã có…" |
 | 3 | **Không ghi thời lượng trên slide.** Section divider không có dòng Sub chứa số phút. Thời gian chỉ nằm trong speaker notes và trên slide `MILESTONE` của activity | |
 | 4 | **Giữ thuật ngữ nghề bằng tiếng Anh**, không dịch | business question, constraints, assumptions, support tickets, data analytics, existing research, user need, opportunity statement, live traffic, shortlist, sticky note, topic, item, group, cluster, interview guide, desk research, stakeholder interview, insight, deliver, context, folder, prototype, design system, handoff, opportunity, hypothesis, metric, decision, test, principle, gate, warning, alignment, evidence, user need, content voice, layer, journey, shell, template, rules file |
@@ -214,13 +235,15 @@ Playback viết trung tính, không có ngôi thứ nhất của Winnie và khô
 | Speaker notes | Quote được ẩn danh trước khi AI đọc; AI chỉ làm việc trên quote thật, trả lại nguyên văn kèm ID | (hai bullet) Quote được ẩn danh trước khi AI đọc / AI chỉ làm việc trên quote thật và trả lại nguyên văn kèm ID |
 | Tên phần theory (brief Lesson 5) | Context thắng prompt; Chồng nền; Dựng và kiểm | Context over Prompts; The Design Stack; Build and Review (tên phần để tiếng Anh cho tự nhiên) |
 | Luật 5 của rules file (Lesson 5) | Nội dung thật, đúng giọng đã chốt, không lorem ipsum | Nội dung thật, đúng content voice đã chốt, không lorem ipsum (giữ "content voice" bằng tiếng Anh, vì "giọng nội dung" nghe gượng) |
+| Tiêu đề ý (slide plugin, Lesson 1) | Để chung một chỗ | Đồ nghề để chung một chỗ (nói rõ để cái gì; gói không chỉ có skill) |
+| Tiêu đề ý (slide plugin, Lesson 1) | Cài một lần | Set up một lần |
 
 ## Kiểm tra trước khi giao
 
 1. Tìm các chữ đệm trong bảng "Bỏ khỏi văn bản chính thức". Không còn chữ nào.
 2. Tìm các cụm trong bảng "Cụm dịch từ tiếng Anh cần tránh". Không còn cụm nào.
 3. Mỗi dòng trên slide và mỗi bullet notes là một thông điệp. Không còn chuỗi mảnh nối bằng dấu phẩy, không còn các câu cụt chỉ tách bằng dấu chấm. Đọc to vài câu: một designer Việt Nam có nói câu này khi làm việc không, hay nó chỉ đúng khi dịch ngược sang tiếng Anh? Nếu là vế sau, viết lại quanh ý chính.
-4. Title và Kicker bằng tiếng Việt (chỉ thuật ngữ nghề giữ tiếng Anh), nhãn field đúng quy ước ngôn ngữ ở trên; không còn số phút trên slide.
+4. Title và Kicker bằng tiếng Việt (thuật ngữ nghề và mục "Chữ nên để tiếng Anh" giữ tiếng Anh), nhãn field đúng quy ước ngôn ngữ ở trên; không còn số phút trên slide.
 5. Slide và card (hoặc lesson và slide outline) đã khớp nhau.
 6. Không có tên tool AI cụ thể, không có tên mentee (theo `CLAUDE.md`).
 7. Winnie tự đọc lại. Câu nào Winnie sửa, thêm vào bảng "Các dòng Winnie sửa trực tiếp" để lần sau áp dụng đúng.

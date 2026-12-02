@@ -34,7 +34,7 @@ Ví dụ áp dụng thực tế: `programs/ai-design-workflow/learning/voice-sam
 3. **Áp dụng quy tắc trong `vi-voice.md`:**
    - Giọng đồng nghiệp: câu ngắn, ví dụ cụ thể trước, khái niệm sau.
    - Bỏ chữ đệm khi nói và các cụm dịch từ tiếng Anh trong hai bảng của file.
-   - Tiêu đề, Kicker, nhãn What/Why/When/Where AI helps bằng tiếng Anh; nội dung bằng tiếng Việt.
+   - Nhãn What/Why/When/Where AI helps bằng tiếng Anh; Title, Kicker và nội dung bằng tiếng Việt, trừ những chữ thuộc mục "Chữ nên để tiếng Anh" trong file quy tắc.
    - Giữ thuật ngữ nghề bằng tiếng Anh (danh sách trong file).
    - Không ghi thời lượng trên slide.
    - Mục "Giọng mentor, bớt khẩu hiệu" (2026-11-17) thắng mọi chỗ cũ: không slogan, không lặp khuôn "Không phải X, mà là Y" hay "AI làm X, designer làm Y", không dịch thẳng từ tiếng Anh, speaker notes viết như lời đứng lớp có ví dụ và nhận xét nghề. Chỗ nào chỉ cần nói đơn giản thì dừng.
