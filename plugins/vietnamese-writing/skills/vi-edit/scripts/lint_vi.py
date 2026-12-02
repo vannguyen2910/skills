@@ -36,6 +36,15 @@ HDR_Q = re.compile(r"^\s*(?:[>\-*]\s*)?Câu hỏi cho (lớp|bạn)", re.I)
 MOLDS = [re.compile(r"[Kk]hông phải [^.;\n]{2,60}, ?(mà|cũng không phải)"),
          re.compile(r"AI (làm|soạn)[^.;\n]{2,40}, (designer|bạn|chúng ta) (làm|kiểm)")]
 
+# Từ Winnie đã chê và lỗi gõ đã gặp trên deck. WARN vì có chỗ dùng đúng (trích dẫn, nạp tiền).
+DISLIKED = [(re.compile(r"\bthiên lệch\b", re.I), "'thiên lệch' → bias"),
+            (re.compile(r"\bnạp\b(?! tiền)", re.I), "'nạp' → load"),
+            (re.compile(r"(?<!kết )\bnối\b", re.I), "tránh 'nối', dùng động từ cụ thể"),
+            (re.compile(r"\bthôi gian\b", re.I), "lỗi gõ: thôi gian → thời gian"),
+            (re.compile(r"\btấp cả\b", re.I), "lỗi gõ: tấp cả → tất cả")]
+REPEAT = re.compile(r"\b([^\W\d_]+) +\1\b", re.I)
+REDUPLICATIVES = {"luôn", "dần", "từ", "thường", "song", "đều", "mãi", "xa", "ngày", "người", "nhẹ", "ào", "chung", "cụ", "bằng"}
+
 
 def split_html(text):
     m = re.search(r"<aside>(.*?)</aside>", text, re.S)
@@ -59,6 +68,10 @@ def check_line(line, where, kind, out):
         if t.lower() in line.lower(): add("ERROR", f"chữ đệm: '{t}'")
     for rx, label in FILLER_RE:
         if rx.search(line): add("ERROR", label)
+    for rx, label in DISLIKED:
+        if rx.search(line): add("WARN", label)
+    for m in REPEAT.finditer(line):
+        if m.group(1).lower() not in REDUPLICATIVES: add("WARN", f"lặp từ: '{m.group(0)}'")
     if DASH.search(line): add("ERROR", "có dấu gạch dài (en/em dash), thay bằng dấu phẩy, hai chấm hoặc chấm")
     if AI_TOOLS.search(line): add("WARN", "tên công cụ AI cụ thể, dùng 'công cụ AI' trừ khi là tên nguồn trích")
     if kind == "slide" and DURATION.search(line):
