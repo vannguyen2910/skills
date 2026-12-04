@@ -49,24 +49,36 @@ Qua hết checklist và lint vẫn có thể nghe như máy. Giọng Winnie đã
 Mục tiêu: Winnie đọc là nói được ngay khi đang đứng dạy.
 
 - Văn bản thuần: không markdown, in đậm, heading, hay nhãn đầu đoạn (không "Nói:", "Ví dụ:"). Chuyển từ outline thì bỏ dấu `>` và `**`.
-- Đoạn ngắn 1–3 câu, cách nhau một dòng trống. Cả bản khoảng 150–200 từ; dài hơn chỉ khi slide dày.
+- Viết thành bullet "- ", mỗi bullet một ý, 1–2 câu nói được nguyên văn.
+- **Giãn dòng đôi để dễ scan:** giữa hai bullet, hai nhóm hay hai đoạn luôn có một dòng trống (trong `<aside>` là `<br><br>`).
+- **Đánh số theo card hoặc step:** slide có nhiều card, step, cột hay dòng thì notes chia nhóm "1.", "2.", "3." đúng số và thứ tự trên slide. Dòng số ghi tên card, bullet của card nằm ngay dưới. Câu dẫn, câu chuyển tiếp và câu hỏi không đánh số.
+- Cả bản khoảng 150–200 từ; dài hơn chỉ khi slide dày.
 - **Slide hiện theo click: viết đúng thứ tự khối hiện ra**, ví dụ đặt ngay sau khối nó minh hoạ, câu chuyển tiếp và câu hỏi ở cuối.
 - Có gì nói nấy: câu nối với slide trước, nội dung, giới hạn của quy tắc, chuẩn đánh giá. Bỏ phần slide không cần. Ý không bắt buộc ghi "(tùy chọn)".
-- Nói tới đâu viết tới đó thành câu. Chỉ dùng danh sách "- " khi người nghe cần đếm từng mục (ví dụ ba câu hỏi chấm điểm).
 - Câu hỏi cho lớp (nếu có) đứng cuối, bắt đầu bằng "Câu hỏi cho lớp:", chỉ một câu hỏi, gắn với case của học viên. Dạy 1:1 thì "Câu hỏi cho bạn:".
 - Không thêm phần thời gian trừ khi Winnie yêu cầu.
 - Xưng hô: "chúng ta" cho cả nhóm, "bạn" khi nói trực tiếp với học viên. Không dùng "mình" cho cả nhóm. Lời thoại hỏi người được phỏng vấn trong “ ” giữ nguyên "bạn".
 
-Ví dụ đã duyệt:
+Ví dụ định dạng (slide ba card):
 
 ```text
-Tuần này chúng ta xử lý đống evidence note của tuần 2.
+- Tuần này chúng ta xử lý đống evidence note của tuần 2.
 
-AI synthesis từ evidence note, bạn mở note gốc ra check. Insight nào không chỉ được câu nào trong note thì bỏ.
+1. Check note gốc
 
-AI làm bản đầu rất nhanh, nên phán đoán mới là phần của bạn. Trước khi đưa note cho AI, bạn viết ra team đang cần quyết định chuyện gì.
+- AI synthesis từ evidence note, bạn mở note gốc ra check.
 
-Persona, journey map và opportunity giúp cả team nhìn chung một bức tranh. AI viết, bạn chấm điểm và chọn, rồi đưa vào insight hub.
+- Insight nào không chỉ được câu nào trong note thì bỏ.
 
-Dòng nào có insight đứng sau thì ghi insight ID, chưa có thì ghi assumption. Nói rõ vậy người khác mới tin được.
+2. Phán đoán
+
+- AI làm bản đầu rất nhanh, nên phán đoán mới là phần của bạn.
+
+- Trước khi đưa note cho AI, bạn viết ra team đang cần quyết định chuyện gì.
+
+3. Nói rõ nguồn
+
+- Dòng nào có insight đứng sau thì ghi insight ID, chưa có thì ghi assumption.
+
+- Nói rõ vậy người khác mới tin được.
 ```

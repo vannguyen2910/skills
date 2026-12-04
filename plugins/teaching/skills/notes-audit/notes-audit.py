@@ -27,7 +27,7 @@ CONCEPT = {"NUMBERED", "COMPARE", "FORMULA", "STATEMENT", "DIAGRAM", "PROCESS", 
 LAYOUTS = {"COVER", "AGENDA", "SECTION DIVIDER", "STATEMENT", "NUMBERED", "COMPARE", "PROCESS", "QUOTE",
            "MILESTONE", "PRACTICE", "END", "DIAGRAM", "FORMULA", "IMAGE", "Q&A"}
 HINT_PREFIX = {"DIAGRAM": "SCHEMATIC", "IMAGE": "REAL", "PRACTICE": "TWO CARDS", "Q&A": "SPLIT"}
-PRESENTER = re.compile(r"^[-*]\s*(Ghi|Nối|Nhắc|Chia|Nói thẳng|Nói to|Không đọc|Mời|Giữ bảng|Hỏi lớp|Chiếu)\b[:\s]")
+PRESENTER = re.compile(r"^(?:[-*]|\d+\.)\s*(Ghi|Nối|Nhắc|Chia|Nói thẳng|Nói to|Không đọc|Mời|Giữ bảng|Hỏi lớp|Chiếu)\b[:\s]")
 SKIP_EXAMPLE = {"COVER", "SECTION DIVIDER", "MILESTONE", "END", "IMAGE", "PRACTICE"}
 WPM_LOW, WPM_HIGH = 130, 150
 # Title and kicker copy rule: _system/rules/slide-deck-rules.md. STATEMENT titles may be a full sentence.
@@ -67,7 +67,7 @@ def audit(path):
         notes = notes_block(s["body"])
         lines = [l.strip() for l in notes.splitlines() if l.strip()]
         verbatim = [l for l in lines if l.startswith(">")]
-        bullets = [l for l in lines if re.match(r"^[-*] ", l)]
+        bullets = [re.sub(r"^(?:[-*]|\d+\.) ", "", l) for l in lines if re.match(r"^(?:[-*]|\d+\.) ", l)]
         spoken = words(" ".join(verbatim + bullets))
         vidu = field(s["body"], "Ví dụ")
         issues = []
