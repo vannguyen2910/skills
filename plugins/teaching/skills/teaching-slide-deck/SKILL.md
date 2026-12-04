@@ -1,6 +1,6 @@
 ---
 name: "teaching-slide-deck"
-description: "Làm hoặc sửa slide, deck, speaker notes, mockup thiết bị, coaching plan cho buổi dạy theo Design System."
+description: "Làm hoặc sửa slide, deck, speaker notes, điểm dừng thảo luận (discussion point), mockup thiết bị, coaching plan cho buổi dạy theo Design System."
 ---
 
 # slide-deck
@@ -25,6 +25,7 @@ Chỉ đọc file cần cho việc đang làm.
 | Viết hoặc sửa chữ, speaker notes, agenda tuần | [writing.md](references/writing.md) |
 | Cần slide mẫu đã duyệt | [lesson-decks.md](references/lesson-decks.md) |
 | Dựng deck một lesson, hoặc thêm, sửa quiz | [quick-check.md](references/quick-check.md) |
+| Thêm hoặc sửa điểm dừng thảo luận, "discussion point", "cho lớp engage hơn" | [discussion.md](references/discussion.md) |
 
 ## Rule không được phá
 
@@ -53,6 +54,7 @@ Chỉ đọc file cần cho việc đang làm.
 | Bộ công cụ trong khoá | Ba card có logo | `templates/tools.html` |
 | MILESTONE, practice | Milestone (nền `--sienna`) | Design System |
 | Quick check (quiz giữa và cuối buổi) | Slide mở tím, rồi slide câu hỏi | `templates/quick-check-opener.html`, `templates/quick-check-question.html` |
+| Thảo luận, activity mở đầu (một câu hỏi cho lớp) | Nền tím, line-art, một câu | `templates/discussion.html` |
 | END | End | Design System |
 
 ## Quy trình
