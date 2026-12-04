@@ -47,7 +47,8 @@ Chỉ đọc file cần cho việc đang làm.
 | STATEMENT | Statement, không nền vàng | Design System |
 | COMPARE | Hai cột | `lesson-patterns/compare-2` |
 | DIAGRAM, bài tập về nhà | Khung viền và Card Row | Design System |
-| PROCESS, "Cách làm", "Use case", NUMBERED có thứ tự | Danh sách số | `layouts.md` |
+| PROCESS, "Cách làm", "Use case", NUMBERED không có ảnh hay ví dụ | Danh sách số | `layouts.md` |
+| Ba đến bốn bước, bên phải có ảnh hoặc ví dụ | Card bước line-art và ví dụ | `templates/steps-with-example.html` |
 | Ba đến bốn ý, mỗi ý một hình | Line-art feature card | `lesson-patterns/cards-3-lineart` |
 | "X là gì?" | Method What/Why/When | `lesson-patterns/method-what-why-when` |
 | Lộ trình, mỗi tuần một slide | Title trái, agenda phải | `templates/week.html` |

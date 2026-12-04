@@ -4,7 +4,7 @@
 
 Thứ tự tìm khuôn:
 
-1. `templates/` của skill này (divider, lộ trình tuần, công cụ).
+1. `templates/` của skill này (divider, lộ trình tuần, công cụ, bước kèm ví dụ).
 2. `project/templates/slide-deck/lesson-patterns/` trong Design System (đọc `README.md` ở đó): `method-what-why-when`, `cards-3-icons`, `cards-3-lineart`, `cards-3-numbered`, `steps-vertical`, `compare-2`, `code-and-list`. Mẫu đã có click reveal và kích thước pin đúng.
 3. Bảng "Slide chuẩn trong các deck Lesson" trong cùng README, rồi đọc slide đó ở deck Lesson (`lesson-decks.md`) và chép cấu trúc. Báo Winnie để thêm mẫu mới vào Design System.
 
@@ -24,11 +24,22 @@ Khuôn: `templates/divider.html`. Mẫu thật: `divider-01` của deck Lesson 1
 
 ## Danh sách số (slide quy trình)
 
-Dùng cho PROCESS, "Cách làm", "Use case", NUMBERED có thứ tự. Mẫu: `how-audit.html` của deck Lesson 6.
+Dùng cho PROCESS, "Cách làm", "Use case", NUMBERED có thứ tự khi không có ảnh hay ví dụ đi kèm. Mẫu: `how-audit.html` của deck Lesson 6.
 
 - `<section>` là khung `display:grid; grid-template-columns:0.8fr 1fr; gap:96px; padding:96px`.
 - Tiêu đề bên trái (rộng khoảng 527px, 64px). Bên phải là danh sách 01, 02… mỗi dòng cao đều, cách nhau bằng đường kẻ mảnh `#14121f26`, không dùng card.
 - Số Be Vietnam Pro 48px đậm màu ink; chữ 32px đậm (28px khi có sáu dòng trở lên).
+
+## Card bước line-art và ví dụ
+
+Khuôn: `templates/steps-with-example.html`. Dùng khi slide có ba đến bốn bước (hoặc mức, theo thứ tự) và một thứ để xem ở bên phải. Mẫu thật trong deck Lesson 1.1: `invoke-skill`, `ex-slash`, `md-html-usecase`, `rules-how`, `skill-folder`, `find-skills`.
+
+- Kicker và tiêu đề một dòng trên cùng (72px; dài thì 64px). `<section>` là flex cột, `gap:32px`, `padding:96px`.
+- Trái: card pinned `left:96px; width:764px`, hình line-art bên trái, tên bước và mô tả bên phải, không đánh số. Mũi tên xuống `left:166px` giữa hai card. Mỗi card một click, mũi tên hiện cùng card bên dưới.
+- Ba card: `top 296/486/676`, cao 154, hình 132x92, tên 34px (dài thì 30 đến 32px để giữ một dòng).
+- Bốn card: `top 336/492/648/804`, cao 128, hình 120x84, tên 30px, mũi tên cao 28.
+- Phải: `left:924px; width:900px`, `top` bằng card đầu. Chọn một: ảnh thật (viền `#ddd7e6`, chú thích bên dưới), khung ví dụ chữ hoặc code (viền 2px ink), hoặc sơ đồ line-art tự vẽ khi chưa có ảnh (nói cho Winnie biết là hình vẽ). Ảnh bị cắt thì chỉnh `width` và `left` theo tỉ lệ ảnh.
+- Câu chốt, nếu có, nằm dưới cột trái hoặc dưới khung phải, một dòng 24px.
 
 ## Line-art feature card
 
