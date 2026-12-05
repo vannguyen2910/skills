@@ -82,3 +82,31 @@ Ví dụ định dạng (slide ba card):
 
 - Nói rõ vậy người khác mới tin được.
 ```
+
+### Notes của slide What/Why/When
+
+Ba nhóm đánh số đúng ba cột. Dòng số chỉ ghi `WHAT`, `WHY`, `WHEN`. Mỗi nhóm tối đa hai bullet, mỗi bullet khoảng 20 chữ trở xuống, cả bản 120–150 từ. Bullet đầu là ý bắt buộc nói, bullet sau là ví dụ hoặc giới hạn (thiếu giờ thì bỏ). Câu mở và câu hỏi đứng ngoài nhóm.
+
+```text
+- Câu mở: nối từ slide trước.
+
+1. WHAT
+
+- Định nghĩa bằng lời nói thường.
+
+- Một ví dụ cụ thể.
+
+2. WHY
+
+- Vấn đề nó giải quyết.
+
+- Nếu thiếu nó thì chuyện gì xảy ra.
+
+3. WHEN
+
+- Tình huống nên dùng.
+
+- Khi nào không cần.
+
+Câu hỏi cho lớp: một câu, gắn với project của học viên.
+```
