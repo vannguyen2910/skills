@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "fps": 30,
+  "colors": {"ink": "#14123A", "indigo": "#4A3FEF", "lime": "#DDF247", "soft": "#ECEAFF", "lavender": "#A59FF7", "dark": "#0C0A26", "sectionLight": "#FBFFE0", "sectionMid": "#EAF98C"},
+  "font": "Manrope",
+  "timing": {"intro": 4, "section": 3, "outro": 5},
+  "cursorLabels": {"cover": "Follow along", "outro": "Your turn"},
+  "face": {"corner": "br", "size": 300, "margin": 40, "radius": "50%", "border": 6},
+  "music": {"volume": 0.16}
+}
