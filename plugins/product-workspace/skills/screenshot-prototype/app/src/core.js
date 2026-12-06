@@ -38,7 +38,10 @@
 
   const repeated = (last, now) => last !== null && now - last < 300; // double tap
 
+  // a wheel flick or key press on a desktop; positive deltaY moves the content up
+  const wheelGesture = (deltaY, lastAt, now) => (Math.abs(deltaY) < 20 || (lastAt !== null && now - lastAt < 400) ? null : deltaY > 0 ? 'swipe-up' : 'swipe-down');
+
   const screenId = (code, n) => `${code}-${String(n).padStart(2, '0')}`;
 
-  globalThis.ProtoCore = { validate, hitTest, classify, repeated, screenId };
+  globalThis.ProtoCore = { validate, hitTest, classify, repeated, wheelGesture, screenId };
 })();

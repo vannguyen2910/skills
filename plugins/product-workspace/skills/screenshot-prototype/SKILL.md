@@ -8,7 +8,7 @@ license: MIT
 
 For a product that already exists and can be captured. For a new design from a PRD, this is the wrong skill. In a product workspace, `AGENTS.md` rules win.
 
-The output is one `.html` file that works by double-click and reports screen changes and taps to a parent page (`screen-proto@1`), so a test tool can use it.
+The output is one `.html` file that works by double-click and reports screen changes and taps to a parent page (`screen-proto@1`), so a test tool can use it. On a desktop the mouse wheel and arrow keys act as swipes.
 
 ## Before you start
 - Screens as `work/assets/<journey>/NN-name.jpg`. Only a recording: run `screens-from-recording` first.
