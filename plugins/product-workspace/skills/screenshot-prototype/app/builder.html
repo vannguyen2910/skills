@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screenshot prototype builder</title>
+<link rel="stylesheet" href="builder.css">
+</head>
+<body>
+<header>
+  <label>Title <input id="title"></label>
+  <label>Journey code <input id="code" value="J1" size="4"></label>
+  <label class="button">Add screens<input id="add" type="file" accept="image/*" multiple></label>
+  <label class="button">Open prototype<input id="open" type="file" accept=".html"></label>
+  <button id="preview">Preview</button>
+  <button id="export" class="primary">Export</button>
+  <span id="status" role="status"></span>
+</header>
+<div id="layout">
+  <nav aria-label="Screens"><ol id="screens"></ol></nav>
+  <main>
+    <p id="empty">Add screenshots to begin. Then drag on a screenshot to draw a hotspot.</p>
+    <div id="canvas" hidden><img id="shot" alt=""></div>
+  </main>
+  <aside>
+    <section id="screenPanel" hidden>
+      <h2 id="screenId"></h2>
+      <label>Name <input id="label"></label>
+      <div class="row"><button id="start">Set as start</button><button id="up">Move up</button><button id="down">Move down</button></div>
+      <div class="row"><button id="swipe">Add whole screen swipe</button><button id="remove">Delete screen</button></div>
+      <h3>Hotspots</h3>
+      <ul id="spots"></ul>
+    </section>
+    <section id="spotPanel" hidden>
+      <h3>Selected hotspot</h3>
+      <label>Gesture <select id="gesture"><option value="tap">Tap</option><option value="swipe-up">Swipe up</option><option value="swipe-down">Swipe down</option></select></label>
+      <label>Goes to <select id="target"></select></label>
+      <button id="removeSpot">Delete hotspot</button>
+    </section>
+    <section><h3>Problems</h3><ul id="errors"></ul></section>
+  </aside>
+</div>
+<dialog id="previewBox"><button id="closePreview">Close preview</button><iframe id="frame" title="Prototype preview" sandbox="allow-scripts"></iframe></dialog>
+<script src="src/core.js"></script>
+<script src="src/export.js"></script>
+<script src="src/edit.js"></script>
+<script src="builder.js"></script>
+</body>
+</html>
