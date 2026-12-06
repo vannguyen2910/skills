@@ -37,3 +37,11 @@ test('a second tap within 300 ms is a repeat', () => {
   assert.equal(repeated(1000, 1299), true);
   assert.equal(repeated(1000, 1300), false);
 });
+test('mouse wheel and keys become swipes, once per flick', () => {
+  const { wheelGesture } = globalThis.ProtoCore;
+  assert.equal(wheelGesture(100, null, 1000), 'swipe-up');
+  assert.equal(wheelGesture(-100, null, 1000), 'swipe-down');
+  assert.equal(wheelGesture(5, null, 1000), null);
+  assert.equal(wheelGesture(100, 900, 1000), null);
+  assert.equal(wheelGesture(100, 500, 1000), 'swipe-up');
+});

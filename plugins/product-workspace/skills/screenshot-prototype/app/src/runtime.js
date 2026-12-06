@@ -61,6 +61,21 @@
     act(gesture, (start.x - r.left) / r.width, (start.y - r.top) / r.height); // where the finger landed
   });
 
+  // desktop: mouse wheel and keys scroll like a swipe
+  let lastWheel = null;
+  const flick = (deltaY) => {
+    const gesture = globalThis.ProtoCore.wheelGesture(deltaY, lastWheel, performance.now());
+    if (!gesture) return false;
+    lastWheel = performance.now();
+    act(gesture, 0.5, 0.5);
+    return true;
+  };
+  window.addEventListener('wheel', (e) => { e.preventDefault(); flick(e.deltaY); }, { passive: false });
+  window.addEventListener('keydown', (e) => {
+    const down = ['ArrowDown', 'PageDown', ' '].includes(e.key), up = ['ArrowUp', 'PageUp'].includes(e.key);
+    if ((down || up) && !e.target.closest?.('input, textarea, select') && flick(down ? 100 : -100)) e.preventDefault();
+  });
+
   window.addEventListener('message', (e) => {
     const m = e.data;
     if (e.source !== window.parent || !m || m.source !== 'screen-test') return;
