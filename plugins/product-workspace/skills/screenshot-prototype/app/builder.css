@@ -1,0 +1,26 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; font: 14px/1.4 system-ui, sans-serif; color: #111; background: #f4f4f4; height: 100vh; display: flex; flex-direction: column; }
+header { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 12px; background: #fff; border-bottom: 1px solid #ccc; }
+button, .button { font: inherit; padding: 6px 10px; border: 1px solid #888; border-radius: 6px; background: #fff; color: #111; cursor: pointer; }
+.primary { background: #111; color: #fff; border-color: #111; }
+.button input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.button:focus-within { outline: 2px solid #0057d8; }
+input, select { font: inherit; padding: 4px 6px; max-width: 100%; }
+#layout { flex: 1; min-height: 0; display: grid; grid-template-columns: 220px 1fr 290px; }
+nav, aside { overflow: auto; background: #fff; padding: 8px; }
+main { overflow: auto; display: flex; justify-content: center; align-items: flex-start; padding: 12px; }
+ol, ul { list-style: none; margin: 0; padding: 0; }
+#screens button { width: 100%; display: flex; gap: 8px; align-items: center; text-align: left; margin-bottom: 4px; }
+#screens img { width: 32px; height: 64px; object-fit: cover; }
+[aria-current="true"] { outline: 2px solid #e0007a; }
+#canvas { position: relative; line-height: 0; cursor: crosshair; touch-action: none; user-select: none; }
+#canvas img { max-height: calc(100vh - 90px); max-width: 100%; pointer-events: none; }
+.spot { position: absolute; border: 2px solid #e0007a; background: rgba(224, 0, 122, .15); cursor: move; line-height: 1.2; font-size: 11px; overflow: hidden; }
+.spot.selected { border-color: #0057d8; background: rgba(0, 87, 216, .25); }
+aside label { display: block; margin: 6px 0; }
+.row { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+#spots button { width: 100%; text-align: left; margin-bottom: 4px; }
+#errors { color: #a30000; }
+dialog { padding: 8px; }
+dialog iframe { display: block; width: 375px; max-width: 90vw; height: min(812px, 80vh); border: 0; margin-top: 8px; }

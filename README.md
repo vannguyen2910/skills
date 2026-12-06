@@ -26,7 +26,7 @@ If you open this repo in Claude Code and trust the folder, `.claude/settings.jso
 |---|---|
 | vietnamese-writing | vi-edit (entry point: runs the whole chain + lint), vi-voice, style-guide-vi, grammar-checker-vi, translationese-cleaner-vi, humanizer-vi, vietnamese-copy-polish, vietnamese-transcript-cleaner, vietnamese-voice-dictionary, viet-font-kit |
 | teaching | teaching-slide-deck, notes-audit, landing-page, review, mentoring-training, training-course-designer, course-restructure, topic-research, slide-visuals, build-lesson, learning-loop, review-submission, teaching-video (+ agent lesson-judge) |
-| product-workspace | product-workspace, competitor-research, stakeholder-map, pestel-analysis, survey, interview, user-voice-synthesis, friction-count, task-analysis, screen-whiteboard |
+| product-workspace | product-workspace, competitor-research, stakeholder-map, pestel-analysis, survey, interview, user-voice-synthesis, friction-count, task-analysis, screen-whiteboard, screens-from-recording, heuristic-evaluation, research-report, screenshot-prototype |
 
 Rules: reusable skill -> here. Skill tied to one repo -> that repo's `.claude/skills/`.
 Edit here, then `claude plugin marketplace update skills` (local path: edits are live after restart).
