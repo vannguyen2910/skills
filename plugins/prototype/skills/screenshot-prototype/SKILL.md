@@ -1,6 +1,6 @@
 ---
 name: screenshot-prototype
-description: "Turn app screenshots into one clickable prototype HTML file with hotspots, and check it before a usability test. Use for 'prototype from screenshots', 'clickable prototype', 'hotspot', 'dựng prototype từ ảnh chụp màn hình', 'review prototype'."
+description: "Use when turning app screenshots into one clickable prototype HTML file with hotspots, or checking such a file before a usability test (not a coded prototype). Triggers: 'prototype from screenshots', 'clickable prototype', 'hotspot', 'dựng prototype từ ảnh chụp màn hình'."
 license: MIT
 ---
 
