@@ -18,6 +18,11 @@
       "name": "product-workspace",
       "source": "./plugins/product-workspace",
       "description": "AI Product Workspace: hub helper, competitor research, and research methods (stakeholder map, PESTEL, survey, interview, user-voice synthesis)"
+    },
+    {
+      "name": "prototype",
+      "source": "./plugins/prototype",
+      "description": "Coded prototypes and design systems: setup, screens, checks, tokens, components, docs"
     }
   ]
 }

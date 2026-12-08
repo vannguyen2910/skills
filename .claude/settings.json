@@ -11,6 +11,7 @@
   "enabledPlugins": {
     "teaching@skills": true,
     "product-workspace@skills": true,
+    "prototype@skills": true,
     "vietnamese-writing@skills": true
   }
 }
