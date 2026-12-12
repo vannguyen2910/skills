@@ -80,6 +80,46 @@ Rút ra khi sửa speaker notes Lesson 1 (2026-11-17):
 
 Bản đầy đủ: `~/Downloads/design-process-with-ai-slide-outline-improved.md`. Quyết định của Winnie (2026-11-17): viết hoa "Product", "Business", "Design" khi chỉ các bên (team, chức năng) trong một tổ chức. Ví dụ: "cùng Product và Business xác định vấn đề cần giải quyết", "Design mang theo research và evidence". Khi nói về sản phẩm hay thiết kế nói chung thì vẫn viết thường ("product design", "thiết kế sản phẩm"). Các thuật ngữ khác, kể cả decision và outcome, vẫn theo bảng thuật ngữ bên dưới.
 
+## Câu đủ ý và từ đời thường (cập nhật 2026-11-27)
+
+Winnie so notes Lesson 2 với bản biên tập của một công cụ khác và chọn giọng dưới đây. Mục này **thắng** mọi chỗ cũ trong file khi hai bên mâu thuẫn.
+
+- Viết câu đủ ý và có từ nối ("vì vậy", "tuy nhiên", "tất nhiên"). Mỗi bullet notes là một câu trọn vẹn có lý do, không viết kiểu "Nhãn: mảnh câu".
+- Dẫn vào chủ đề như đang nói với lớp, ví dụ "Đầu tiên là Context Library. Chúng ta sẽ cùng tìm hiểu:".
+- Thay từ nén hoặc từ nghe như dịch bằng cách nói đời thường theo bảng. Sửa theo từng câu, không thay hàng loạt.
+- Khoá AI Design Workflow giữ **"chúng ta"** cho cả nhóm (theo `CLAUDE.md` của repo khoá học), kể cả khi lấy giọng từ bản dùng "mình".
+
+| Tránh | Dùng |
+|---|---|
+| Mỗi nguồn cho thấy gì, thiên lệch ở đâu | Mỗi nguồn cho thấy gì, còn thiếu gì |
+| Thiên lệch (tên cột) | Cần lưu ý |
+| ghi điểm thiên lệch ở đầu file | ghi lưu ý khi dùng nguồn đó, kèm một ví dụ |
+| AI nghiêng theo cách đặt câu hỏi | AI dễ trả lời theo cách chúng ta hỏi |
+| thiên kiến tinh vi | những bias khó nhận ra |
+| nghiêng về hai đầu cảm xúc | thường là người rất thích hoặc rất bực |
+| chỉ gồm người chịu liên hệ | chỉ có những người chủ động liên hệ |
+| giải pháp đội lốt vấn đề | nghe như vấn đề nhưng thật ra là giải pháp |
+| chốt (scope, danh sách) | quyết, hoặc thống nhất |
+| truy về, dẫn về | tìm lại được nguồn, xuất phát từ |
+
+## Notes nói như đứng lớp (cập nhật 2026-12-11)
+
+Áp cho speaker notes mới và notes đang sửa. Sửa nhẹ: câu đã tự nhiên thì giữ.
+
+- Câu chuyển đoạn nói như đang hỏi lớp: "Giờ làm sao…", "Còn nếu… thì sao?".
+- Dùng động từ cho việc đang làm, nói rõ ai làm: "gom vào một file", "AI đã đọc hết tên và email rồi", không viết "dữ liệu đã đi qua AI".
+- Không mở notes bằng "Slide trước nói…". Vào thẳng ý của slide này, hoặc hỏi một câu dẫn.
+- Không nhắc tới một slide mà deck không có.
+
+| Tránh | Dùng |
+|---|---|
+| Câu hỏi tiếp theo: làm thế nào để đưa các nguồn đó cho AI mà vẫn kiểm tra lại được? | Giờ làm sao đưa mấy nguồn đó cho AI mà sau này vẫn kiểm tra lại được? |
+| Nhờ AI chuyển định dạng trước thì dữ liệu đã đi qua AI rồi. | Nếu nhờ AI chuyển định dạng trước thì AI đã đọc hết tên và email rồi. |
+| Các file nằm trong folder context, kèm một file mục lục để AI đọc trước. | Bỏ hết file vào folder context, thêm một file mục lục cho AI đọc trước. |
+| Scope gồm câu hỏi cần trả lời, quyết định mà câu trả lời phục vụ, … | Trong scope có câu hỏi cần trả lời, quyết định sẽ dựa vào câu trả lời đó, … |
+| Brief thường đưa sẵn giải pháp, còn scope cho thấy phần nào đang thiếu. | Brief thường đưa sẵn giải pháp. Có làm scope thì mới thấy phần nào đang thiếu. |
+| Tức là trước khi challenge assumption và viết research question. | Làm xong scope rồi mới challenge assumption và viết research question. |
+
 ## File lesson chia sẻ với học viên (cập nhật 2026-11-06)
 
 Từ 2026-11-06, `*-lesson.md` là **một bản duy nhất** gửi cho học viên và là nguồn để đẩy lên Notion (card Nội dung chính). Không còn bản paper riêng cho partner. Lesson 5 là bản mẫu; các lesson khác cập nhật theo. Quy ước:
