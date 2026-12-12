@@ -50,6 +50,7 @@ Chỉ đọc file cần cho việc đang làm.
 | DIAGRAM, bài tập về nhà | Khung viền và Card Row | Design System |
 | PROCESS, "Cách làm", "Use case", NUMBERED không có ảnh hay ví dụ | Danh sách số | `layouts.md` |
 | Ba đến bốn bước, bên phải có ảnh hoặc ví dụ | Card bước line-art và ví dụ | `templates/steps-with-example.html` |
+| Slide có prompt mẫu | Prompt vẽ thành ô chat | `layouts.md`, Prompt mẫu |
 | Ba đến bốn ý, mỗi ý một hình | Line-art feature card | `lesson-patterns/cards-3-lineart` |
 | "X là gì?" | Method What/Why/When | `lesson-patterns/method-what-why-when` |
 | Lộ trình, mỗi tuần một slide | Title trái, agenda phải | `templates/week.html` |

@@ -41,6 +41,21 @@ Khuôn: `templates/steps-with-example.html`. Dùng khi slide có ba đến bốn
 - Phải: `left:924px; width:900px`, `top` bằng card đầu. Chọn một: ảnh thật (viền `#ddd7e6`, chú thích bên dưới), khung ví dụ chữ hoặc code (viền 2px ink), hoặc sơ đồ line-art tự vẽ khi chưa có ảnh (nói cho Winnie biết là hình vẽ). Ảnh bị cắt thì chỉnh `width` và `left` theo tỉ lệ ảnh.
 - Câu chốt, nếu có, nằm dưới cột trái hoặc dưới khung phải, một dòng 24px.
 
+## Prompt mẫu (ô chat)
+
+Prompt trên slide luôn vẽ thành ô chat, không dùng khung viền ink, khung code tối hay nhãn “Prompt example”. Mẫu thật: `two-prompts`, `feed-build` của Lesson 5; `persona-howto`, `journey-howto` của Lesson 3.
+
+- Chữ prompt 28px Inter `#1a1325`, không in đậm. Giữ khoảng 60 chữ; bản đầy đủ để trong notes hoặc file của lesson.
+- Kết quả chạy thử (nếu có) là một dòng 24px nằm dưới ô chat. Prompt chưa chạy thì không ghi kết quả.
+- Đặt cạnh card bước thì ô chat chiếm chỗ khung ví dụ bên phải (`top:296px; left:924px; width:900px; height:534px`). Vị trí và cỡ đổi theo slide, kiểu ô giữ nguyên.
+
+```html
+<div style="box-sizing:border-box; position:absolute; top:296px; left:924px; width:900px; height:534px; display:flex; flex-direction:column; justify-content:space-between; gap:16px; padding:40px 32px 24px; background:#ffffff; border:2px solid #e3e0e8; border-radius:36px; box-shadow:0 10px 30px rgba(26,19,37,0.10)">
+  <div style="display:flex; flex-direction:column; padding:0 24px"><p style="font-family:Inter, Arial, sans-serif; font-size:28px; line-height:1.5; color:#1a1325">Prompt</p></div>
+  <div style="display:flex; justify-content:space-between; align-items:center"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Add" viewBox="0 0 24 24" fill="none" stroke="#6f6a7a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:36px; height:36px; flex:none"><path d="M12 4v16M4 12h16"/></svg><div style="display:flex; gap:24px"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Send" viewBox="0 0 24 24" fill="none" stroke="#6f6a7a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:36px; height:36px; flex:none"><path d="M20 5v6a3 3 0 0 1-3 3H5M10 9l-5 5 5 5"/></svg><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Voice input" viewBox="0 0 24 24" fill="none" stroke="#6f6a7a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:36px; height:36px; flex:none"><path d="M5 11a7 7 0 0 0 14 0M12 18v3M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/></svg></div></div>
+</div>
+```
+
 ## Line-art feature card
 
 Dùng cho ba đến bốn ý ngang hàng (bằng chứng, lý do, so sánh), mỗi ý một hình. Không dùng card chỉ có chữ. Mẫu: `lesson-patterns/cards-3-lineart.html`; ví dụ thật: `ai-diversity` của Lesson 4, `criteria.html`, `ex-audit-record.html`.
