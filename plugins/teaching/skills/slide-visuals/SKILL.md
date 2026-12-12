@@ -41,6 +41,14 @@ Do not download an image from a web page on your own initiative. Before any down
 - Save into `assets/` and log it.
 - If the licence is unclear, do not use the image. Describe the screen in a schematic instead.
 
+## 4b. Captures of the user's own public pages
+
+An example the user built and published (their own site or template) may be captured as a picture of a real page: open it in a browser, screenshot at 1920x1080, save to `assets/`.
+
+- Before saving, read the page text for personal data: real names, dates of birth, thesis or employer details, contacts. Decks are often open to outside guests. If any shows, tell the user what and where, and crop, blur or use sample data unless they say it is fine.
+- If the page is wider than a slide, re-render only the needed part (for example one table) rather than shrinking the whole page.
+- Log it as `chụp từ trang của tôi` with the page URL.
+
 ## 5. Link and log
 
 - In the outline, add under the slide's header: `- Hình: \`../assets/<file>\`` (relative path). If the slide already has a `Visual hint`, the link goes just above it.
@@ -49,7 +57,7 @@ Do not download an image from a web page on your own initiative. Before any down
 | File | Slide | Loại | Nguồn | Bản quyền | Ngày |
 |---|---|---|---|---|---|
 
-`Loại` is one of `tự vẽ (diagram-design)`, `chụp từ file của tôi`, `ảnh bên ngoài (đã được phép)`.
+`Loại` is one of `tự vẽ (diagram-design)`, `chụp từ file của tôi`, `chụp từ trang của tôi`, `ảnh bên ngoài (đã được phép)`.
 
 ## Rules
 
