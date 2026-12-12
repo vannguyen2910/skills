@@ -41,7 +41,8 @@ DISLIKED = [(re.compile(r"\bthiên lệch\b", re.I), "'thiên lệch' → bias")
             (re.compile(r"\bnạp\b(?! tiền)", re.I), "'nạp' → load"),
             (re.compile(r"(?<!kết )\bnối\b", re.I), "tránh 'nối', dùng động từ cụ thể"),
             (re.compile(r"\bthôi gian\b", re.I), "lỗi gõ: thôi gian → thời gian"),
-            (re.compile(r"\btấp cả\b", re.I), "lỗi gõ: tấp cả → tất cả")]
+            (re.compile(r"\btấp cả\b", re.I), "lỗi gõ: tấp cả → tất cả"),
+            (re.compile(r"^[\s>*-]*Slide trước nói\b", re.I), "mở notes bằng 'Slide trước nói'")]
 REPEAT = re.compile(r"\b([^\W\d_]+) +\1\b", re.I)
 REDUPLICATIVES = {"luôn", "dần", "từ", "thường", "song", "đều", "mãi", "xa", "ngày", "người", "nhẹ", "ào", "chung", "cụ", "bằng"}
 

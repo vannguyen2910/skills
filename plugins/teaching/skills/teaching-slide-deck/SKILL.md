@@ -26,6 +26,7 @@ Chỉ đọc file cần cho việc đang làm.
 | Cần slide mẫu đã duyệt | [lesson-decks.md](references/lesson-decks.md) |
 | Dựng deck một lesson, hoặc thêm, sửa quiz | [quick-check.md](references/quick-check.md) |
 | Thêm hoặc sửa điểm dừng thảo luận, "discussion point", "cho lớp engage hơn" | [discussion.md](references/discussion.md) |
+| Slide recap cuối mỗi mục, "recap", "tổng kết mục" | [recap.md](references/recap.md) |
 
 ## Rule không được phá
 
@@ -55,6 +56,7 @@ Chỉ đọc file cần cho việc đang làm.
 | Bộ công cụ trong khoá | Ba card có logo | `templates/tools.html` |
 | MILESTONE, practice | Milestone (nền `--sienna`) | Design System |
 | Quick check (quiz giữa và cuối buổi) | Slide mở tím, rồi slide câu hỏi | `templates/quick-check-opener.html`, `templates/quick-check-question.html` |
+| Recap cuối mục | Ba hàng icon line-art và khung "Your turn" | `references/recap.md` |
 | Thảo luận, activity mở đầu (một câu hỏi cho lớp) | Nền tím, line-art, một câu | `templates/discussion.html` |
 | END | End | Design System |
 

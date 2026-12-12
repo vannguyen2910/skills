@@ -107,7 +107,7 @@ Follow the sections of `_template-lesson.md` (mentoring-rules.md Rules LP-1 and 
 
 Apply the sync rule in CLAUDE.md: both files are written together and never left out of sync. Use the layout catalogue in `_system/rules/slide-deck-rules.md`. Never invent a layout type. Every slide has the standard fields (Kicker, Title, On-slide, Speaker notes as 3 to 6 bullets, Visual hint). The COVER slide follows the locked block in the template. Update the slide count in the `## Slide structure` line and the MILESTONE `Num:` values to match the lesson's phase timings.
 
-Add the quick check slides from the approved brief, as defined in `../teaching-slide-deck/references/quick-check.md` (read it first): each question gets a `MILESTONE · Quick check` opener with no `Num:` and a `NUMBERED · Quick check N` slide, one mid-session and one before Q&A. The questions live in the outline only, never in the lesson file.
+Add the quick check slides from the approved brief, as defined in `../teaching-slide-deck/references/quick-check.md` (read it first): each question gets a `MILESTONE · Quick check` opener with no `Num:` and a `NUMBERED · Quick check N` slide, one mid-session and one before Q&A. The questions live in the outline only, never in the lesson file. End every major section with a `RECAP` slide (rules in `../teaching-slide-deck/references/recap.md`); a section that already ends on a Takeaway slide gets a Q&A line in its notes instead.
 
 ### B4. Review before reporting
 
