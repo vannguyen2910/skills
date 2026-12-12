@@ -83,6 +83,16 @@ Ví dụ định dạng (slide ba card):
 - Nói rõ vậy người khác mới tin được.
 ```
 
+### Notes của section page (slide chuyển phần)
+
+Mọi section page có 2–3 câu hỏi tương tác với học viên. Đây là ngoại lệ của quy tắc "chỉ một câu hỏi". Mỗi câu một bullet "Câu hỏi cho lớp:", đứng sau câu giới thiệu phần và trước câu chuyển slide, đi theo thứ tự:
+
+1. Đã nghe qua khái niệm của phần này chưa.
+2. Theo bạn nó là gì.
+3. Dùng cho việc gì, hoặc bạn đã gặp ở đâu, xin một ví dụ.
+
+Câu hỏi gọi đúng tên khái niệm của phần, không hỏi chung chung. Phần không có khái niệm mới (ví dụ phần mở bằng trải nghiệm) thì hỏi về trải nghiệm của học viên. Đồng bộ câu hỏi sang slide outline.
+
 ### Notes của slide What/Why/When
 
 Ba nhóm đánh số đúng ba cột. Dòng số chỉ ghi `WHAT`, `WHY`, `WHEN`. Mỗi nhóm tối đa hai bullet, mỗi bullet khoảng 20 chữ trở xuống, cả bản 120–150 từ. Bullet đầu là ý bắt buộc nói, bullet sau là ví dụ hoặc giới hạn (thiếu giờ thì bỏ). Câu mở và câu hỏi đứng ngoài nhóm.
