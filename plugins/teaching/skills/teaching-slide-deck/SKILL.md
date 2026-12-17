@@ -52,7 +52,7 @@ Chỉ đọc file cần cho việc đang làm.
 | Ba đến bốn bước, bên phải có ảnh hoặc ví dụ | Card bước line-art và ví dụ | `templates/steps-with-example.html` |
 | Slide có prompt mẫu | Prompt vẽ thành ô chat | `layouts.md`, Prompt mẫu |
 | Ba đến bốn ý, mỗi ý một hình | Line-art feature card | `lesson-patterns/cards-3-lineart` |
-| "X là gì?" | Method What/Why/When | `lesson-patterns/method-what-why-when` |
+| "X là gì?", mọi slide định nghĩa | What/Why/When, mỗi cột một câu chính và ba dòng | `layouts.md`, Slide định nghĩa |
 | Lộ trình, mỗi tuần một slide | Title trái, agenda phải | `templates/week.html` |
 | Bộ công cụ trong khoá | Ba card có logo | `templates/tools.html` |
 | MILESTONE, practice | Milestone (nền `--sienna`) | Design System |

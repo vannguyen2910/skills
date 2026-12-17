@@ -86,16 +86,17 @@ Khuôn: `templates/tools.html`. Mẫu thật: `tools.html` của deck Lesson 0 (
 - Mô tả viết chung chung: công cụ dùng để làm gì trong khoá. Không nêu tính năng cụ thể hay thứ phụ thuộc gói tài khoản, vì học viên có thể dùng tài khoản miễn phí.
 - Tên công cụ AI chỉ nêu trên slide này khi Winnie yêu cầu. File lesson vẫn dùng "công cụ AI".
 
-## What/Why/When (layout Method)
+## Slide định nghĩa: What/Why/When (layout Method)
 
-Slide "X là gì?" theo layout Method (class `method`) của `templates/slide-deck/SlideDeck.dc.html`, không tự biến tấu. Mẫu: `lesson-patterns/method-what-why-when.html`; ví dụ thật: Lesson 1 `hub-purpose`, Lesson 3 `persona-what`, Lesson 4 `hmw-what`, Lesson 6 `what-audit`.
+**Mọi slide "X là gì?" / "What is X?" dùng mẫu này**, kể cả khái niệm có công thức riêng (công thức làm tiêu đề cột WHAT). Không dùng ba card to, không để mỗi cột chỉ một câu. Winnie duyệt mẫu ngày 2026-12-15 (Lesson 5 `opp-what`); ví dụ thật cùng deck: `journey-what`, `persona-what`, `problem-what`, `dc-what`, `syn-statement`. Mẫu này thay kiểu đoạn văn cũ (cột từ `top 520`) trong `lesson-patterns/method-what-why-when.html` và thay kiểu "bullet trái, hình phải" của Lesson 5.
 
-- Hàng đầu: trái là kicker (ví dụ "Định nghĩa") và tiêu đề 72px, dòng "là gì?" màu `#6b3fee`; phải là khung icon 460x230, viền 5px ink, bo 20px.
-- Ba cột: viền trên 4px ink, `padding-top` 32px, cách nhau 72px (`left 96/696/1296`, `width 528`, `top 520`, cao 420), hiện lần lượt theo click.
-- Nhãn WHAT, WHY, WHEN: JetBrains Mono 24px, `letter-spacing` 1px, cách chữ 24px.
-- Nội dung là đoạn văn thường (Inter 28px, `line-height` 1.6, cách đoạn 32px), không chấm tròn đầu dòng. "Không cần khi:" và "Nếu thiếu:" giữ trong đoạn.
+- Section: padding 96px, nền trắng.
+- Hàng đầu: trái là kicker ("Định nghĩa" / "Definition") và tiêu đề 72px, tên khái niệm màu `#6b3fee`; phải là khung icon 460x230, viền 5px ink, bo 20px.
+- Ba cột: viền trên 4px ink, `left 96/696/1296`, `top 360`, `width 528`, cao 600, `padding-top` 28px, `gap` 20px; mỗi cột hiện theo một click.
+- Trong mỗi cột: nhãn WHAT, WHY, WHEN (JetBrains Mono 24px, `#4a24c4`); câu chính Be Vietnam Pro 34px đậm 600, `min-height` 90px; rồi **ba dòng** Inter 28px `#3d3552`, mỗi dòng `padding-top` 18px và đường kẻ trên 2px `#14121f26`. Không chấm tròn đầu dòng.
+- Mỗi dòng tối đa hai hàng chữ. Một trong ba dòng nên là ví dụ từ case của lớp (`e.g. ...`). Nội dung thêm vào phải lấy từ notes hoặc lesson, không bịa.
 - Icon line-art theo nội dung slide: hiển thị `240x168`, nét `#1a1325` dày 1.7. Icon lưới 8 ô của template chỉ dành cho Crazy 8s.
-- Kiểu thẻ What/Why/Ẩn dụ (`github-what`, `md-file`) và slide "X là gì?" của Lesson 5 (bullet trái, hình phải) là layout khác, để nguyên.
+- Kiểu thẻ What/Why/Ẩn dụ (`github-what`, `md-file`) là layout khác, để nguyên.
 
 ## Bìa
 
