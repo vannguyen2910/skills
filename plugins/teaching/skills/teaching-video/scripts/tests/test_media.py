@@ -1,4 +1,4 @@
-import subprocess, sys, tempfile, unittest
+import hashlib, subprocess, sys, tempfile, unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from spec import SpecError
@@ -70,6 +70,26 @@ class MediaTest(unittest.TestCase):
     def test_music_length(self):
         make(7, self.d / "out/bg.wav")
         self.assertAlmostEqual(probe(self.d / "out/bg.wav")["duration"], 7, delta=0.1)
+
+class MusicTest(unittest.TestCase):
+    def wav(self, *style):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "m.wav"
+            make(2, out, *style)
+            return out.read_bytes()
+
+    def test_make_calm_is_unchanged(self):
+        self.assertEqual(hashlib.sha256(self.wav()).hexdigest(), "4769bc62ad943f76b764b1d543e5e90574cc4a160bbd4623f57071c3c290ab65")
+
+    def test_make_upbeat_differs_and_length(self):
+        data = self.wav("upbeat")
+        self.assertNotEqual(data, self.wav())
+        self.assertEqual(len(data), 44 + 2 * 32000 * 2)
+
+    def test_make_unknown_style_raises(self):
+        with self.assertRaises(ValueError):
+            self.wav("jazz")
+
 
 if __name__ == "__main__":
     unittest.main()
