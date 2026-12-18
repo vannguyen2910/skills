@@ -98,7 +98,7 @@ def cmd_render(a):
     need_setup()
     cut(v, d)  # always recut, so an edited blur can never be left out of a render
     total = timeline(v, theme["timing"])[-1]
-    make(total[1] + total[2] + 1, d / "out/public/bg.wav")
+    make(total[1] + total[2] + 1, d / "out/public/bg.wav", v.get("music", "calm"))
     target = output_path(d, a.draft)
     props = target.with_suffix(".props.json")
     write_json(props, {"video": resolve(v), "theme": theme})

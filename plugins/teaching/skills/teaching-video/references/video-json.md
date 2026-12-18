@@ -13,6 +13,7 @@
 | `banned` | `[[bắt đầu, kết thúc]]`, giây của nguồn, không được vào video |
 | `privacyNote` | Ghi chú riêng tư. Bắt buộc khi `blurs` và `banned` đều trống |
 | `items` | Theo thứ tự trong video: trang phần `{"part": "Tên phần"}` hoặc một đoạn |
+| `music` | Nhạc nền: `calm` (mặc định) hoặc `upbeat` (nhịp 112 BPM) |
 | `themeVersion` | `render` tự ghi, không sửa tay |
 | `faceOffset` | Giây cộng vào giờ `screen` để ra giờ `face` |
 | `audioFrom` | `face` hoặc `screen`: lấy tiếng từ file nào (explain) |
