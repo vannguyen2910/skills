@@ -19,11 +19,11 @@ Chữ trên video để tiếng Anh. Không phụ đề chạy theo lời, khôn
 ## Các bước
 
 1. `V new <thư mục> --type walkthrough|explain`, chép file Zoom vào `raw/`.
-2. `V sheets <thư mục>` (thêm `--from --to --step` khi cần xem kỹ), rồi đọc các tấm trong `out/sheets/`.
+2. `V sheets <thư mục>` (thêm `--from --to --step` khi cần xem kỹ), rồi đọc các tấm trong `out/sheets/`. Trước lần render đầu, xem nguồn từng giây (`--step 1`) và cắt cả chỗ bấm nhầm (sai folder, sai file, bôi đen chữ) lẫn đoạn chờ dư, không chỉ chỗ riêng tư.
 3. Explain: `V silence <thư mục>` để lấy `ranges` đã rút khoảng lặng. Đoạn khác chỉ cắt khi giảng viên ghi thời điểm.
 4. Đề xuất danh sách đoạn, phần và chỗ cần che cho giảng viên duyệt, rồi điền `video.json`.
 5. `V cut <thư mục>`, xem lại đoạn đã cắt để đặt zoom và nhãn, rồi `V render <thư mục>`.
-6. `V check <thư mục>`, mở từng tấm trong `out/check/`, sửa chỗ lệch và render lại.
+6. `V check <thư mục>`, mở từng tấm trong `out/check/`, sửa chỗ lệch và render lại. `check` không thấy hết, nên soát thêm video đã xuất, mỗi giây một khung.
 7. `V cutlist <thư mục>`.
 
 ## Cần đọc file nào
