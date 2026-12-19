@@ -36,9 +36,9 @@ HDR_Q = re.compile(r"^\s*(?:[>\-*]\s*)?Câu hỏi cho (lớp|bạn)", re.I)
 MOLDS = [re.compile(r"[Kk]hông phải [^.;\n]{2,60}, ?(mà|cũng không phải)"),
          re.compile(r"AI (làm|soạn)[^.;\n]{2,40}, (designer|bạn|chúng ta) (làm|kiểm)")]
 
-# Từ Winnie đã chê và lỗi gõ đã gặp trên deck. WARN vì có chỗ dùng đúng (trích dẫn, nạp tiền).
+# Từ Winnie đã chê và lỗi gõ đã gặp trên deck. WARN vì có chỗ dùng đúng (trích dẫn, nạp tiền, quy nạp).
 DISLIKED = [(re.compile(r"\bthiên lệch\b", re.I), "'thiên lệch' → bias"),
-            (re.compile(r"\bnạp\b(?! tiền)", re.I), "'nạp' → load"),
+            (re.compile(r"(?<!quy )\bnạp\b(?! tiền)", re.I), "'nạp' → load"),
             (re.compile(r"(?<!kết )\bnối\b", re.I), "tránh 'nối', dùng động từ cụ thể"),
             (re.compile(r"\bthôi gian\b", re.I), "lỗi gõ: thôi gian → thời gian"),
             (re.compile(r"\btấp cả\b", re.I), "lỗi gõ: tấp cả → tất cả"),
