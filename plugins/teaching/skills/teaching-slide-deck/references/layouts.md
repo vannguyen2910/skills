@@ -98,6 +98,16 @@ Khuôn: `templates/tools.html`. Mẫu thật: `tools.html` của deck Lesson 0 (
 - Icon line-art theo nội dung slide: hiển thị `240x168`, nét `#1a1325` dày 1.7. Icon lưới 8 ô của template chỉ dành cho Crazy 8s.
 - Kiểu thẻ What/Why/Ẩn dụ (`github-what`, `md-file`) là layout khác, để nguyên.
 
+## Slide ví dụ ảnh tràn
+
+Dùng cho ảnh chụp sản phẩm hoặc bảng làm việc thật (trang hub, bảng feedback, trang finding) khi cần cả lớp đọc ảnh.
+
+- Section nền trắng, một `<img>` `position:absolute; left:0; top:0; width:1920px; height:1080px; object-fit:contain`. Không kicker, không tiêu đề, không chữ trên slide, không click-reveal.
+- `alt` mô tả đủ để người không thấy ảnh hiểu: ảnh là gì, có những vùng nào.
+- Ảnh thật chứa tên hoặc email người dùng: hỏi Winnie có che không trước khi đưa lên deck.
+- Notes theo thứ tự: slide này là gì và nối với slide trước thế nào (không mở bằng "Slide trước nói"), đọc ảnh theo từng vùng, ý nghề rút ra, rồi một câu hỏi cho lớp có dấu hỏi.
+- Lưu ảnh vào `lessons/<NN>-<slug>/assets/` và tải lên deck cùng tên.
+
 ## Bìa
 
 - Nhãn trên bìa là giai đoạn design process (Discover, Define, Develop, Deliver), lấy từ thư mục của lesson (`01-discover` đến `04-deliver`). Không dùng "Day N" hay "Sau bài X".

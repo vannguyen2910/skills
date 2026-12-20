@@ -23,6 +23,17 @@ python3 "<skill>/scripts/apply_aside_edits.py" <slides_dir> edits.py --outline <
 6. **Publish** bằng `publish_files`: `as: project/slides/<id>.html`, `path` trỏ vào `out/`, `base_version` là version vừa đọc, chỉ gửi slide đã đổi. Slide mới thì thêm id vào `order` trong `deck.json` rồi gửi cả file đó.
 7. **Lesson:** sửa phần tương ứng nếu ý của notes đổi. Chạy `lint_vi.py` trên outline và lesson, báo số ERROR so với trước.
 
+## Đồng bộ cấu trúc deck sang outline
+
+Dùng khi Winnie nhờ "đồng bộ outline với deck" và deck đã đổi về slide chứ không chỉ notes. Deck là nguồn đúng; không sửa deck cho khớp outline.
+
+1. Đọc `deck.json` (`order`, `sections`) và mọi slide. So với outline theo từng slide.
+2. Slide mới trong deck: thêm mục vào outline đúng vị trí. Slide đổi chỗ: dời mục và đổi tiêu đề phần nếu cần.
+3. Slide không còn trong deck: chuyển xuống mục "Không có trong deck hiện tại", ghi `Status: Không có trong deck hiện tại, giữ ở đây để dùng lại`. Không xoá.
+4. Slide đã có: đối chiếu Kicker, Title, On-slide, Speaker notes, Visual hint với chữ thật trên deck. Slide ảnh tràn không có kicker và tiêu đề thì ghi `(không có)`.
+5. Cập nhật `slide_count`, `last_synced` ở front matter; sửa lesson nếu nội dung hoặc thứ tự ý đổi.
+6. Báo những chỗ deck tự mâu thuẫn (section trống, notes nhắc "hai slide" khi đã có bốn, mô tả section cũ). Chỉ nêu, không tự sửa.
+
 ## Giới hạn
 
 - Notes của slide quá 4000 ký tự thì cắt bớt trước khi publish.

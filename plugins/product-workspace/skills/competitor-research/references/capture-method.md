@@ -19,3 +19,10 @@ Headless Chrome from Bash. Save to the session scratchpad first, view the image,
 
 ## Not captured (record, do not work around)
 Blank "email us" pages, 403/404, hangs, login walls, CAPTCHAs. Write the URL, what happened and `unknown` in the log. Do not retry with other user agents or tricks.
+
+## Library and phone screens
+- Library screens (Mobbin and similar) are other companies' images: internal evidence only. Log the library's link for the screen, the date, `By` = `AI via <library>` and the app version as `unknown` unless the image shows it. Library images show the app as of the day it was captured, never write "currently".
+- Download the image at once (library links expire); view it before keeping it; keep only screens that show what the checklist row asks.
+- If the library says a paid plan or login is needed, write it under "Not captured, and why" and ask the owner; do not use another route.
+- Phone screens captured by the owner: file name ends `-app`, owner removes email, card and meeting links first.
+- Products outside the checklist (for example ones only in `evidence.md`) get a column and a folder only after the owner confirms the list.

@@ -10,3 +10,8 @@
 - ADPList mentor-signup video panel renders grey: artefact.
 - Long pages get an "Install app" pop-up over the bottom edge; note it in the log.
 - Owner decision for this project: no blurring of people on screens (earlier blur of one author on the MentorX.me home page stays).
+
+## 2026-12-19, Mobbin
+- Mobbin connector refused search: "requires a paid plan". Nothing fetched; owner chose to fix the skill only and capture phone screens later.
+- Workspace card moved from `work/competitor-screens/index.md` to `work/competitors/README.md` with one folder per competitor; the skill now describes this layout.
+- Card text goes stale ("plan only", "blur people" after the owner chose no blur): check it at the end of every run.
