@@ -59,6 +59,7 @@ Chỉ đọc file cần cho việc đang làm.
 | Quick check (quiz giữa và cuối buổi) | Slide mở tím, rồi slide câu hỏi | `templates/quick-check-opener.html`, `templates/quick-check-question.html` |
 | Recap cuối mục | Ba hàng icon line-art và khung "Your turn" | `references/recap.md` |
 | Thảo luận, activity mở đầu (một câu hỏi cho lớp) | Nền tím, line-art, một câu | `templates/discussion.html` |
+| Demo trực tiếp (Winnie mở app hoặc công cụ để làm mẫu) | Nền tím, line-art người chỉ vào bảng, một tiêu đề "Demo time", không câu mô tả | `templates/demo.html` |
 | END | End | Design System |
 
 ## Quy trình
