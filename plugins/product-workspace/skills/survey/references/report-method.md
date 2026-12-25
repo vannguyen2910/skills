@@ -10,6 +10,7 @@ Re-open a source before you quote it. Item names below are paraphrased, not copi
 |---|---|---|
 | AAPOR | AAPOR Disclosure Standards (aapor.org/standards-and-ethics/disclosure-standards): items A1 to A12 disclosed with the results, B1 to B7 on request | HTML page in full. The PDF was unreadable. Page dates conflict ("revised June 2026" and "Code as revised 4/2021"), so mark the year `verify` |
 | CHERRIES | Eysenbach, G. (2004). Improving the quality of web surveys: the Checklist for Reporting Results of Internet E-Surveys (CHERRIES). *J Med Internet Res, 6*(3), e34. doi:10.2196/jmir.6.3.e34. 30 items in 8 categories | Full text; the table came as text. The 2012 correction (JMIR 14(1):e8) was not opened |
+| NN/g | Rosala & Banawa (2026). *AI in UX* survey article (nngroup.com/articles/ai-in-ux-survey-26). Model for the findings format | Only a summary of its structure. Open it before you cite it (`verify`) |
 | MOE | AAPOR Ad Hoc Committee on Credibility Interval (2012). Statement on credibility intervals and margins of sampling error. Page prints 10/07/2012 | HTML page in full. Key point: valid margins of sampling error cannot be built from nonprobability opt-in surveys |
 
 **No source on open-ended coding or questionnaire wording was read.** State your coding method plainly and mark it `unknown`; do not cite an expert for it. A source you only saw as a snippet or abstract is `verify`.
@@ -18,9 +19,10 @@ Re-open a source before you quote it. Item names below are paraphrased, not copi
 
 1. **Read the sources** (a haiku fetch agent is enough) and write one note per source: what was read, what was not.
 2. **Make the checklist** from the table below; set each row to `ready`, `partial` or `owner`.
-3. **Write the report** from the counts file, section by section (template: `templates/survey-report.md`).
-4. **Audit:** `check_report.py report.md`, and re-run `counts.py ... --check`. Tick every checklist row; the report must say `unknown` where it cannot answer.
-5. **Link** the report from the project's research-questions coverage table and research log, then rebuild the report hub. The owner recomputes three figures and decides exclusions.
+3. **Check the insights** (`templates/insight-check.md`), then draw the figures (`figure-guide.md`).
+4. **Write the report** from the counts file, findings first (`findings-format.md`, template `templates/survey-report.md`).
+5. **Audit:** `check_report.py report.md --findings survey.json`, `charts.py survey.json --check`, `check_coding.py` if open answers were coded, and `counts.py ... --check`. Tick every checklist row; the report must say `unknown` where it cannot answer.
+6. **Link** the report from the project's research-questions coverage table and research log, then rebuild the report hub. The owner recomputes three figures and decides exclusions.
 
 ## Checklist (21 rows)
 
@@ -53,7 +55,7 @@ Where sources differ: CHERRIES defines three response-rate measures (view, parti
 ## Rules for the report
 
 - Academic register for a thesis: numbered tables and figures with captions, author-year citations, a reference list, questionnaire as Appendix A, full tables as Appendix B, the announcement as Appendix C. Ask the owner for the school's formatting rules first; until given, use APA 7 author-year and say it is a temporary choice.
-- Make it scannable: Method as a two-column table plus an export-to-usable table; each Results subsection starts with one bold sentence (result and n), then the table, then at most four bullets. Keep the full tables in Appendix B.
+- Make it scannable: findings first, each in the parts of `findings-format.md`; then conclusion, research questions, hypothesis checks, methodology and limitations. Method is a two-column table plus an export-to-usable table. Keep the full tables in Appendix B.
 - No significance tests and no margins of error for an opt-in sample. Between-group differences are "leads", with each group's n.
 - Stated intent (willingness to pay, trust signs) is not behaviour. Say so beside the number.
 - AI-draft notes sit in a removable box at the top. Status stays `draft` until the owner sets it; never `verified`.
@@ -69,3 +71,6 @@ Where sources differ: CHERRIES defines three response-rate measures (view, parti
 - Currency answers to an open price question are not comparable: report medians per currency with their n, as rough.
 - Open answers in another language than the questionnaire appear. Keep them verbatim.
 - Do not read the raw export beyond counts; analyse only the anonymised file.
+- **Three claims in the first draft were stronger than their numbers:** two rankings that rested on a gap under 10 points, and a leader that two similar options together equalled. The insight check comes before writing for this.
+- **One translation was attached to the wrong answer.** The verbatim check passed, because it reads only the original. Read each translation beside the answer with the same ID.
+- Copied figures go stale when the data or the exclusions change. Draw them from `survey.json` and run `--check`.
