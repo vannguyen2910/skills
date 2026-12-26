@@ -1,13 +1,13 @@
 ---
 name: survey
-description: "Prepare a Qualtrics export (consent-aware anonymise), count it with n beside every figure, and write a thesis-grade survey report against AAPOR and CHERRIES. Use for survey results, survey report, 'tổng hợp khảo sát', 'phân tích survey', 'viết báo cáo khảo sát'."
+description: "Prepare a Qualtrics export (consent-aware anonymise), count it with n, code open answers, check each insight against its evidence, draw SVG figures, and write a findings-first survey report covering AAPOR and CHERRIES. Use for survey results, survey report, survey charts, 'tổng hợp khảo sát', 'phân tích survey', 'vẽ biểu đồ khảo sát', 'viết báo cáo khảo sát'."
 ---
 
 # Workflow: Survey results
 
 Summarise a survey so every figure has its `n` and the limits are written down. The AI counts from the anonymised export, you recompute some of it yourself.
 
-*Status: draft. Steps 0, 2 and 5 were used on the master-thesis mentee survey (2026-12, 87 usable responses); adjust them on your next project.*
+*Status: draft. Steps 0, 2 and 5 come from one project, the master-thesis mentee survey (2026-12, 121 usable responses). The figure and coding scripts were generalised from it and have not been used on a second survey yet.*
 
 Scripts are in this skill's `scripts/` (Python 3, no installs). Run `python3 -I scripts/selftest.py` once to see them work. Copy them to `work/survey/` or call them by full path.
 
@@ -57,6 +57,8 @@ python3 scripts/counts.py survey.json --check     # fails on wrong row count, su
 
 Put the numbers you recomputed yourself in `expect`. Currency or other open numbers: report per unit with n, as rough.
 
+**Open answers, if they matter for the report:** copy `templates/coding.md` to `work/survey/coding.md`, list the questions under `coded` in `survey.json`, and run `python3 scripts/check_coding.py survey.json work/survey/coding.md`. It checks n, counts and verbatim quotes, not whether a code or translation is right. YOU recode a sample (`--sample 15`) and read each translation beside its own answer.
+
 **Failure sign:** A percentage with no `n`; counts that do not add up to the rows.
 
 ## Step 3: Check the numbers
@@ -79,8 +81,20 @@ Edit the draft, then write what these results cannot support. Set `status` to `v
 
 **Who:** AI drafts, YOU decide · **Output:** `work/survey/report.md` (template `templates/survey-report.md`)
 
-> Write a survey report from the counts file only, following `references/report-method.md`: build the 21-row checklist from AAPOR and CHERRIES, put each item where the report covers it, write `unknown` for anything only the owner can supply, and add no source you did not open. No margins of error or tests. Return only the report.
+1. **Check the insights first.** Copy `templates/insight-check.md`. Rate each claim solid, good with a limit, overstated or weak, with its figure, n and counter-evidence, and reword what is stronger than its number. YOU confirm the ratings.
+2. **Draw the figures.** Pick a form for each question in `references/figure-guide.md` (bars are the default), list them under `charts` in `survey.json`, run `charts.py`, then open every figure and look for overlaps.
+3. **Write.**
 
-Then run `python3 scripts/check_report.py work/survey/report.md` and `counts.py survey.json --check`; both must pass. The report names the research questions it serves and updates their evidence column; it never marks one answered. Status stays `draft`; you recompute three figures, confirm exclusions and set the final status.
+> Write a survey report from the counts file and the checked insights only, following `references/findings-format.md` and `references/report-method.md`. Findings first, each with its number and n, figure, verbatim quote with ID, design lead marked `inferred`, and caveat. Then conclusion, research questions, hypothesis checks, methodology, limitations and appendices. Cover all 21 rows of the AAPOR and CHERRIES checklist, write `unknown` for anything only the owner can supply, and add no source you did not open. No margins of error or tests. Return only the report.
 
-**Failure sign:** A claim from memory instead of a source you opened; a decline of consent counted as a response.
+4. **Check.** All must pass:
+
+```
+python3 scripts/counts.py survey.json --check
+python3 scripts/charts.py survey.json --check
+python3 scripts/check_report.py work/survey/report.md --findings survey.json
+```
+
+A report in the older format still passes `check_report.py` without `--findings`. The report names the research questions it serves and updates their evidence column; it never marks one answered. Status stays `draft`; you recompute three figures, confirm exclusions and set the final status.
+
+**Failure sign:** A heading stronger than its number; a reason the survey did not ask for; a claim from memory instead of a source you opened; a decline of consent counted as a response.
