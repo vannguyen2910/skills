@@ -12,6 +12,7 @@ survey.json:
    "free":    ["Q7", "Q21"],                                      # free text, not counted
    "ratings": ["Q22_", "Q23_"],                                   # column prefixes, cells like "4 - Important"
    "expect":  {"rows": 87, "counts": {"Q1": {"Vietnam": 37}}}}    # numbers you recomputed yourself
+Two more keys are read by the other scripts: "charts" (charts.py) and "coded" (check_coding.py).
 """
 import csv, collections as C, json, statistics, sys
 
