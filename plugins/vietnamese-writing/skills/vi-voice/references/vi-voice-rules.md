@@ -138,7 +138,7 @@ Winnie thấy nhiều chữ để tiếng Anh nghe premium và sang hơn bản d
 
 - **Nên để tiếng Anh:** tên khái niệm, tên phần, tên card, nhãn ngắn trên slide, và thuật ngữ mà bản dịch nghe nặng hoặc tối nghĩa.
 - **Vẫn viết tiếng Việt:** câu giải thích, mô tả và lời nói trong speaker notes. Không chèn tiếng Anh vào giữa câu chỉ để cho sang.
-- Các cụm ở bảng "Cụm dịch từ tiếng Anh cần tránh" vẫn giữ nguyên cách thay (ví dụ draft thành "soạn nháp", verify thành "kiểm tra").
+- Các cụm ở bảng "Cụm dịch từ tiếng Anh cần tránh" vẫn giữ nguyên cách thay (ví dụ verify thành "kiểm tra").
 - Chữ chưa có trong bảng dưới mà phân vân thì đưa cả hai phương án cho Winnie chọn. Chọn xong thì thêm vào bảng.
 
 | Tiếng Anh nên giữ | Thay cho |
@@ -170,7 +170,6 @@ Winnie thấy nhiều chữ để tiếng Anh nghe premium và sang hơn bản d
 | chốt phase, chốt câu | kết lại, nhấn mạnh |
 | phần của bạn | phần bạn vẫn tự làm |
 | AI hỗ trợ ở đâu | AI giúp được ở đâu |
-| draft (động từ) / (danh từ) | soạn nháp / bản nháp |
 | verify | kiểm tra |
 | con trỏ về | trích dẫn, dẫn chiếu |
 | ứng viên (candidate) | tiềm năng; hoặc "để bạn kiểm tra lại" |

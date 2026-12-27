@@ -22,7 +22,6 @@ TRANSLATED = [
     "chọn vấn đề đáng giải", "đưa input rõ ràng", "cùng định nghĩa requirement",
 ]
 TRANSLATED_RE = [(re.compile(r"\bverify\b", re.I), "verify → kiểm tra"),
-                 (re.compile(r"(?<![\w-])draft(?![\w:.-])", re.I), "draft → soạn nháp / bản nháp"),
                  (re.compile(r"\bAI tool\b"), "AI tool → công cụ AI")]
 # Chữ đệm khi nói
 FILLER = ["thì á", "thì là", "cho nên là", "tại vì", "nói chung là", "kiểu như", "có nghĩa là", "Nhớ nha", "Đúng rồi!"]
