@@ -61,7 +61,7 @@ Deck chưa dùng quy tắc này thì đề xuất slide nào đổi, thử trư�
 ## Bố cục dọc
 
 - Kicker, tiêu đề và câu lead giữ chỗ cố định ở trên. Phần còn lại (hình, card, khung, so sánh) nằm giữa theo chiều dọc của khoảng trống còn lại.
-- Không đặt `justify-content:center` lên cả slide, vì tiêu đề sẽ trôi theo nội dung. Ngoại lệ: slide lộ trình tuần (cột trái căn giữa theo chiều cao slide), section divider, statement.
+- Không đặt `justify-content:center` lên cả slide, vì tiêu đề sẽ trôi theo nội dung. Ngoại lệ: slide lộ trình tuần (cột trái căn giữa theo chiều cao slide), statement.
 - Không áp quy tắc căn giữa vùng content cho cover, section divider, milestone, statement, và slide đã có một hàng cao gần kín canvas (ví dụ ảnh điện thoại 888px).
 - Hàng có nhiều khối cao thấp khác nhau (hình SVG cạnh khung chữ): `align-items:center`, không `flex-start`.
 - Hàng trạng thái (default, hover, disabled…) phải khác nhau nhìn thấy được (viền nhạt cho disabled, nét đứt cho loading hoặc empty).

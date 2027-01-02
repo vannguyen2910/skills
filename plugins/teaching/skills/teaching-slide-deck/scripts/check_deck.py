@@ -72,7 +72,7 @@ def check(project):
                 bottom = float(top.group(1)) + float(height.group(1))
                 if bottom > 1080:
                     out.append(("ERROR", sid, f"pinned block ends at {bottom:g}px, off the 1080px canvas"))
-                elif bottom > 952:
+                elif bottom > 952 and not (float(top.group(1)) == 0 and bottom == 1080):  # full-height column is meant to bleed
                     out.append(("WARN", sid, f"pinned block ends at {bottom:g}px, past the 952px margin"))
     for (a, bg_a), (b, bg_b) in zip(visible, visible[1:]):
         if bg_a.startswith(DARK) and bg_b.startswith(DARK):
@@ -95,7 +95,7 @@ def self_test():
     def slide(sid, bg="#ffffff", inner="", attrs=""):
         return f'<section id="{sid}"{attrs} style="background:{bg}">{inner}<aside>n</aside></section>'
 
-    clean = run({"cover": slide("cover"), "divider-01": slide("divider-01", "#f5d028"),
+    clean = run({"cover": slide("cover"), "divider-01": slide("divider-01", "#f5d028", '<img style="position:absolute; top:0px; height:1080px">'),
                  "q": slide("q", "#1a1325"), "skip": slide("skip", "#4a24c4", attrs=" hidden"),
                  "w": slide("w")})
     assert clean == [], clean
