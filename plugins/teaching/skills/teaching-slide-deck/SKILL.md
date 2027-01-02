@@ -44,7 +44,7 @@ Chỉ đọc file cần cho việc đang làm.
 | Loại slide trong outline | Layout | Khuôn |
 |---|---|---|
 | COVER | Trái là chữ, phải là một ảnh | `layouts.md`, Bìa |
-| SECTION DIVIDER | Section Main, nền vàng | `templates/divider.html` |
+| SECTION DIVIDER | Nền vàng, chữ bên trái, ảnh Pexels cột phải | `templates/divider.html` |
 | STATEMENT | Statement, không nền vàng | Design System |
 | COMPARE | Hai cột | `lesson-patterns/compare-2` |
 | DIAGRAM, bài tập về nhà | Khung viền và Card Row | Design System |

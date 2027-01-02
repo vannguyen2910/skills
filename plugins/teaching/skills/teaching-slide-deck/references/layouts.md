@@ -12,13 +12,15 @@ Làm theo slide thật đã đọc, không dựng lại theo trí nhớ. Nếu `
 
 ## Section divider (trang chương)
 
-Khuôn: `templates/divider.html`. Mẫu thật: `divider-01` của deck Lesson 1, 3, 4, 5. Deck Lesson 2 làm sai trang này, không chép.
+Khuôn: `templates/divider.html`. Mẫu thật: `divider-01` của deck Lesson 1, 3, 4, 5.
 
-- Nền `#f5d028` full-bleed, nội dung căn giữa cả hai chiều, `padding:96px`, `gap:36px`. Không dùng `padding:0` kèm hai khối `flex:1`.
-- Số phần (01, 02…) ghim góc trên trái: `top:52px; left:72px; width:700px`, font **Syne** 255px đậm 800, `line-height:1`, `letter-spacing:-10.2px`, màu `#1a1325`. Không dùng Be Vietnam Pro cho số. Phần phụ lục dùng chữ `A`.
-- Tiêu đề `h2` rộng 1500px, Be Vietnam Pro 88px đậm 600, `line-height:1.2`, `letter-spacing:-1.8px`, căn giữa. Hai dòng: dòng một `#1a1325`, dòng hai bọc `<span>` màu `#4a24c4`. Một dòng thì cả dòng hoặc từ nhấn là `<span>` tím. Không dùng `#6b3fee` ở đây (không đủ tương phản trên vàng).
-- Dòng phụ JetBrains Mono 24px, `letter-spacing:1.9px`, `#3d3552`, căn giữa, một câu ngắn.
-- Chỉ có số, tiêu đề, dòng phụ. Không thêm icon, card, ảnh, đường kẻ.
+- Nền `#f5d028`, chữ căn trái ở phần trái, một ảnh thật chiếm cột phải full-height (`left:1198px; width:722px; height:1080px; object-fit:cover`). Mọi khối đều pin theo toạ độ trong khuôn.
+- Số phần (01, 02…): font **Syne** 210px đậm 800, `line-height:1`, `letter-spacing:-8px`, màu `#1a1325`. Không dùng Be Vietnam Pro cho số. Phần phụ lục hay tổng hợp không đánh số thì bỏ khối số.
+- Tiêu đề `h2` rộng 1040px, Be Vietnam Pro 88px đậm 600. Hai dòng: dòng một `#1a1325`, dòng hai bọc `<span>` màu `#4a24c4`. Một dòng thì cả dòng hoặc từ nhấn là `<span>` tím. Không dùng `#6b3fee` (không đủ tương phản trên vàng).
+- Dòng phụ JetBrains Mono 24px, `#3d3552`, một câu ngắn, `top:654px`. Tiêu đề một dòng thì `top:552px`. Câu dài quá 62 ký tự thì `height:80px`. Không có dòng phụ thì bỏ khối.
+- Ảnh: lấy từ Pexels, khổ dọc 1344x2160, cho thấy bức tranh chung của phần đó, không phải chi tiết chỉ liên quan xa. Tránh ảnh có logo hay tên app khác. Không dùng lại ảnh trong cùng khoá, trừ trang Appendix.
+- Ghi nguồn `Photo: <tác giả>, Pexels` ở góc dưới trái. Ảnh tự dựng thì bỏ dòng này.
+- Đưa Winnie danh sách ảnh (link, tác giả, dung lượng) và chờ duyệt rồi mới tải, upload vào deck, thay `ASSET-ID`.
 - `deck.json` phải khai báo font `syne` trong `faces` (`src` trỏ `project/ds/<namespace>/fonts/Syne-VariableFont_wght.ttf`), nếu không số rơi về Arial.
 - Divider nào cũng có speaker notes: nói phần này gồm gì và nối với phần trước.
 
